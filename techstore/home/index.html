@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TechBuild Store — O Melhor em Tecnologia</title>
+  <meta name="description" content="TechBuild Store - Marketplace de tecnologia com os melhores produtos, preços e entrega rápida." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="light">
+
+  <!-- ─── OVERLAYS (flash / relâmpago / toast) ─── -->
+  <div class="flash-overlay" id="flashOverlay"></div>
+  <div class="lightning-bolt" id="lightningBolt">⚡</div>
+  <div class="cart-fly"       id="cartFly">🛒</div>
+  <div class="toast"          id="toast"></div>
+
+  <!-- ═══════════════════════════════════════════
+       HEADER
+  ═══════════════════════════════════════════ -->
+  <header id="siteHeader">
+    <div class="header-inner">
+
+      <!-- Logo -->
+      <a href="index.html" class="logo" aria-label="TechBuild Store">
+        <div class="logo-icon">🔧</div>
+        TechBuild<span class="logo-accent">Store</span>
+      </a>
+
+      <!-- Barra de busca -->
+      <div class="search-wrap" role="search">
+        <span class="search-icon">🔍</span>
+        <input
+          type="search"
+          id="searchInput"
+          class="search-input"
+          placeholder="Buscar produtos, marcas, categorias..."
+          autocomplete="off"
+          aria-label="Buscar produtos"
+        />
+        <div class="search-suggestions" id="searchSuggestions"></div>
+      </div>
+
+      <!-- Ações -->
+      <nav class="nav-actions" aria-label="Ações do usuário">
+        <a href="../notificacao/index (1).html" class="nav-btn hide-mob" id="notifBtn" title="Notificações">
+          🔔<span class="nav-badge"></span>
+        </a>
+        <a href="../favoritos/index (1).html" class="nav-btn hide-mob" id="favPageBtn" title="Favoritos">❤️</a>
+        <a href="../carrinho/carrinho.html" class="nav-btn" id="cartBtn" title="Carrinho">
+          🛒<span class="cart-count" id="cartCount" style="display:none">0</span>
+        </a>
+        <button class="nav-btn" id="themeBtn" title="Alternar tema">🌙</button>
+        <a href="../montar_pc/builder.html" class="btn-login hide-mob" style="background:var(--accent);white-space:nowrap">🖥️ Montar PC</a>
+        <a href="../login/login.html" class="btn-login hide-mob">Entrar / Criar Conta</a>
+        <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </nav>
+
+    </div>
+  </header>
+
+  <!-- Menu mobile -->
+  <nav class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <div class="mob-inner">
+      <a href="#" class="mob-link">🏠 Início</a>
+      <a href="../categoria/computadores.html" class="mob-link">💻 Computadores</a>
+      <a href="../categoria/smartphones.html" class="mob-link">📱 Smartphones</a>
+      <a href="../categoria/games.html" class="mob-link">🎮 Games</a>
+      <a href="#" class="mob-link">🚁 Drones</a>
+      <a href="#" class="mob-link">🎧 Áudio</a>
+      <a href="#" class="mob-link">🏠 Casa Inteligente</a>
+      <a href="../montagem/montagem.html" class="btn-login" style="width:100%;padding:14px;margin-top:8px;display:flex;align-items:center;justify-content:center;background:var(--accent)">🖥️ Montar meu PC</a>
+      <a href="../login/login.html" class="btn-login" style="width:100%;padding:14px;margin-top:8px;display:flex;align-items:center;justify-content:center;">Entrar / Criar Conta</a>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════════════════════
+       MAIN
+  ═══════════════════════════════════════════ -->
+  <main id="mainContent">
+
+    <!-- ── HERO SLIDER ── -->
+    <section class="hero" id="hero" aria-label="Destaques">
+      <div class="hero-track" id="heroTrack">
+
+        <div class="slide" style="--s0:#1e3a8a;--s1:#2563EB">
+          <div class="slide-content">
+            <span class="slide-tag">⚡ Oferta Relâmpago</span>
+            <h2 class="slide-title">RTX 4090<br>Ultimate Gaming</h2>
+            <p class="slide-old">De R$ 12.999</p>
+            <p class="slide-price">R$ 9.749<small>,99</small></p>
+            <div class="slide-btns">
+              <a href="../produtos/produtos.html?categoria=pcs" class="btn-hero-primary">Comprar Agora</a>
+              <a href="../ofertas/ofertas.html" class="btn-hero-secondary">Ver Ofertas</a>
+            </div>
+          </div>
+          <div class="slide-emoji">🖥️</div>
+        </div>
+
+        <div class="slide" style="--s0:#064e3b;--s1:#059669">
+          <div class="slide-content">
+            <span class="slide-tag">📱 Novo Lançamento</span>
+            <h2 class="slide-title">iPhone 16<br>Pro Max</h2>
+            <p class="slide-old">De R$ 9.499</p>
+            <p class="slide-price">R$ 7.299<small>,99</small></p>
+            <div class="slide-btns">
+              <a href="../produtos/produtos.html?categoria=smartphones" class="btn-hero-primary">Comprar Agora</a>
+              <a href="../categoria/smartphones.html" class="btn-hero-secondary">Ver Mais</a>
+            </div>
+          </div>
+          <div class="slide-emoji">📱</div>
+        </div>
+
+        <div class="slide" style="--s0:#581c87;--s1:#7c3aed">
+          <div class="slide-content">
+            <span class="slide-tag">🎮 Gamer Zone</span>
+            <h2 class="slide-title">PlayStation<br>5 Pro</h2>
+            <p class="slide-old">De R$ 5.999</p>
+            <p class="slide-price">R$ 4.299<small>,99</small></p>
+            <div class="slide-btns">
+              <a href="../produtos/produtos.html?categoria=games" class="btn-hero-primary">Comprar Agora</a>
+              <a href="../categoria/games.html" class="btn-hero-secondary">Explorar</a>
+            </div>
+          </div>
+          <div class="slide-emoji">🎮</div>
+        </div>
+
+        <div class="slide" style="--s0:#7c2d12;--s1:#ea580c">
+          <div class="slide-content">
+            <span class="slide-tag">🚁 Tech Premium</span>
+            <h2 class="slide-title">DJI Mavic<br>Pro 4K</h2>
+            <p class="slide-old">De R$ 8.499</p>
+            <p class="slide-price">R$ 5.999<small>,99</small></p>
+            <div class="slide-btns">
+              <a href="../produtos/produtos.html?categoria=drones" class="btn-hero-primary">Comprar Agora</a>
+              <a href="../categoria/drones.html" class="btn-hero-secondary">Ver Detalhes</a>
+            </div>
+          </div>
+          <div class="slide-emoji">🚁</div>
+        </div>
+
+        <div class="slide" style="--s0:#0c4a6e;--s1:#0284c7">
+          <div class="slide-content">
+            <span class="slide-tag">🎧 Áudio Premium</span>
+            <h2 class="slide-title">Sony WH<br>1000XM6</h2>
+            <p class="slide-old">De R$ 2.999</p>
+            <p class="slide-price">R$ 1.899<small>,99</small></p>
+            <div class="slide-btns">
+              <a href="../produtos/produtos.html?categoria=audio" class="btn-hero-primary">Comprar Agora</a>
+              <a href="../categoria/audio.html" class="btn-hero-secondary">Saber Mais</a>
+            </div>
+          </div>
+          <div class="slide-emoji">🎧</div>
+        </div>
+
+      </div><!-- /hero-track -->
+
+      <button class="hero-arrow hero-prev" id="heroPrev" aria-label="Slide anterior">&#8249;</button>
+      <button class="hero-arrow hero-next" id="heroNext" aria-label="Próximo slide">&#8250;</button>
+      <div class="hero-dots" id="heroDots" role="tablist" aria-label="Slides"></div>
+    </section>
+
+    <!-- ── CATEGORIAS ── -->
+    <section class="section fade-up" id="categoriesSection">
+      <div class="section-inner">
+        <div class="section-header">
+          <h2 class="section-title">Categorias em <span>Destaque</span></h2>
+          <a href="../produtos/produtos.html" class="section-link">Ver todas →</a>
+        </div>
+        <div class="cats-grid" id="catsGrid">
+
+          <a href="../categoria/computadores.html" class="cat-card" tabindex="0">
+            <span class="cat-icon">💻</span>
+            <span class="cat-name">Computadores</span>
+            <span class="cat-count">1.240 produtos</span>
+          </a>
+
+          <a href="../categoria/smartphones.html" class="cat-card" tabindex="0">
+            <span class="cat-icon">📱</span>
+            <span class="cat-name">Smartphones</span>
+            <span class="cat-count">856 produtos</span>
+          </a>
+
+          <a href="../categoria/games.html" class="cat-card" tabindex="0">
+            <span class="cat-icon">🎮</span>
+            <span class="cat-name">Games</span>
+            <span class="cat-count">3.120 produtos</span>
+          </a>
+
+          <a href="../categoria/drones.html" class="cat-card" tabindex="0">
+            <span class="cat-icon">🚁</span>
+            <span class="cat-name">Drones</span>
+            <span class="cat-count">204 produtos</span>
+          </a>
+
+          <a href="../categoria/audio.html" class="cat-card" tabindex="0">
+            <span class="cat-icon">🎧</span>
+            <span class="cat-name">Áudio</span>
+            <span class="cat-count">680 produtos</span>
+          </a>
+
+          <a href="../categoria/casa-inteligente.html" class="cat-card" tabindex="0">
+            <span class="cat-icon">🏠</span>
+            <span class="cat-name">Casa Inteligente</span>
+            <span class="cat-count">492 produtos</span>
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ── FLASH DEALS ── -->
+    <section class="section fade-up" id="flashSection">
+      <div class="section-inner">
+        <div class="flash-box" id="flashBox">
+          <div class="flash-header">
+            <div class="flash-title-wrap">
+              <span class="flash-lightning">⚡</span>
+              <h2 class="flash-title">Ofertas Relâmpago</h2>
+            </div>
+            <div class="flash-timer" id="flashTimer">
+              <div class="timer-block"><span class="timer-num" id="tH">02</span><span class="timer-lbl">Horas</span></div>
+              <span class="timer-sep">:</span>
+              <div class="timer-block"><span class="timer-num" id="tM">47</span><span class="timer-lbl">Min</span></div>
+              <span class="timer-sep">:</span>
+              <div class="timer-block"><span class="timer-num" id="tS">33</span><span class="timer-lbl">Seg</span></div>
+            </div>
+            <!-- Link "Ver todas as ofertas" no header do bloco -->
+            <a href="../relampago/index.html" class="section-link" style="margin-left:auto">Ver todas →</a>
+          </div>
+          <div class="flash-grid" id="flashGrid">
+
+            <!-- Cada card da oferta relâmpago é um link para a página de ofertas -->
+            <a href="../ofertas/ofertas.html" class="prod-card" data-id="1" style="text-decoration:none;color:inherit;display:block">
+              <span class="prod-badge" style="background:#22C55E">-35%</span>
+              <button class="prod-fav" aria-label="Favoritar" onclick="event.preventDefault()">♡</button>
+              <div class="prod-img">🖥️</div>
+              <div class="prod-info">
+                <p class="prod-name">Placa de Vídeo NVIDIA RTX 4070 Ti 12GB GDDR6X</p>
+                <div class="prod-stars">⭐⭐⭐⭐⭐ <span>(248)</span></div>
+                <div class="price-row">
+                  <s class="price-old">R$ 4.999</s>
+                  <strong class="price-new">R$ 3.249</strong>
+                </div>
+                <span class="btn-buy">🛒 Ver Oferta</span>
+              </div>
+            </a>
+
+            <a href="../ofertas/ofertas.html" class="prod-card" data-id="2" style="text-decoration:none;color:inherit;display:block">
+              <span class="prod-badge" style="background:#ef4444">-28%</span>
+              <button class="prod-fav" aria-label="Favoritar" onclick="event.preventDefault()">♡</button>
+              <div class="prod-img">💻</div>
+              <div class="prod-info">
+                <p class="prod-name">MacBook Air M3 13" 16GB RAM 512GB SSD Midnight</p>
+                <div class="prod-stars">⭐⭐⭐⭐⭐ <span>(512)</span></div>
+                <div class="price-row">
+                  <s class="price-old">R$ 11.999</s>
+                  <strong class="price-new">R$ 8.649</strong>
+                </div>
+                <span class="btn-buy">🛒 Ver Oferta</span>
+              </div>
+            </a>
+
+            <a href="../ofertas/ofertas.html" class="prod-card" data-id="3" style="text-decoration:none;color:inherit;display:block">
+              <span class="prod-badge" style="background:#8b5cf6">-22%</span>
+              <button class="prod-fav" aria-label="Favoritar" onclick="event.preventDefault()">♡</button>
+              <div class="prod-img">📱</div>
+              <div class="prod-info">
+                <p class="prod-name">Samsung Galaxy S25 Ultra 256GB Titanium Gray</p>
+                <div class="prod-stars">⭐⭐⭐⭐⭐ <span>(384)</span></div>
+                <div class="price-row">
+                  <s class="price-old">R$ 7.799</s>
+                  <strong class="price-new">R$ 6.079</strong>
+                </div>
+                <span class="btn-buy">🛒 Ver Oferta</span>
+              </div>
+            </a>
+
+            <a href="../ofertas/ofertas.html" class="prod-card" data-id="4" style="text-decoration:none;color:inherit;display:block">
+              <span class="prod-badge" style="background:#f59e0b">-40%</span>
+              <button class="prod-fav" aria-label="Favoritar" onclick="event.preventDefault()">♡</button>
+              <div class="prod-img">🎧</div>
+              <div class="prod-info">
+                <p class="prod-name">Apple AirPods Pro 3ª Geração com USB-C</p>
+                <div class="prod-stars">⭐⭐⭐⭐⭐ <span>(921)</span></div>
+                <div class="price-row">
+                  <s class="price-old">R$ 2.299</s>
+                  <strong class="price-new">R$ 1.379</strong>
+                </div>
+                <span class="btn-buy">🛒 Ver Oferta</span>
+              </div>
+            </a>
+
+          </div><!-- /flash-grid -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ── PRODUTOS EM DESTAQUE ── -->
+    <section class="section fade-up" id="featuredSection">
+      <div class="section-inner">
+        <div class="section-header">
+          <h2 class="section-title">Produtos em <span>Destaque</span></h2>
+          <a href="../produtos/produtos.html" class="section-link">Ver todos →</a>
+        </div>
+
+        <div class="tabs" role="tablist">
+          <button class="tab active" role="tab" data-tab="bestsellers">🔥 Mais Vendidos</button>
+          <button class="tab"        role="tab" data-tab="toprated"   >⭐ Mais Avaliados</button>
+          <button class="tab"        role="tab" data-tab="trending"   >📈 Em Alta</button>
+        </div>
+
+        <div class="carousel-wrap">
+          <button class="car-btn car-prev" id="featPrev" aria-label="Anterior">&#8249;</button>
+          <div class="carousel-viewport" id="featViewport">
+            <div class="carousel-track" id="featTrack">
+
+              <a href="../produtos/produtos.html?id=10" class="prod-card" data-id="10" style="text-decoration:none;color:inherit">
+                <span class="prod-badge" style="background:#f59e0b">🔥 Top</span>
+                <button class="prod-fav" aria-label="Favoritar" onclick="event.preventDefault()">♡</button>
+                <div class="prod-img">🖥️</div>
+                <div class="prod-info">
+                  <p class="prod-name">PC Gamer AMD Ryzen 9 RX 7900 XTX 32GB</p>
+                  <div class="prod-stars">⭐⭐⭐⭐⭐ <span>(156)</span></div>
+                  <div class="price-row"><s class="price-old">R$ 18.999</s><strong class="price-new">R$ 14.299</strong></div>
+                  <span class="btn-buy">🛒 Comprar</span>
+                </div>
+              </a>
+
+              <a href="../produtos/produtos.html?id=11" class="prod-card" data-id="11" style="text-decoration:none;color:inherit">
+                <button class="prod-fav" aria-label="Favoritar" onclick="event.preventDefault()">♡</button>
+                <div class="prod-img">⌨️</div>
+                <div class="prod-info">
+                  <p class="prod-name">Teclado Mecânico Razer BlackWidow V4 Pro</p>
+                  <div class="prod-stars">⭐⭐⭐⭐⭐ <span>(89)</span></div>
+                  <div class="price-row"><s class="price-old">R$ 1.299</s><strong class="price-new">R$ 899</strong></div>
+                  <span class="btn-buy">🛒 Comprar</span>
+                </div>
+              </a>
+
+              <a href="../produtos/produtos.html?id=12" class="prod-card" data-id="12" style="text-decoration:none;color:inherit">
+                <button class="prod-fav" aria-label="Favoritar" onclick="event.preventDefault()">♡</button>
+                <div class="prod-img">🖱️</div>
+                <div class="prod-info">
+                  <p class="prod-name">Mouse Logitech G Pro X Superlight 2 DEX</p>
+                  <div class="prod-stars">⭐⭐⭐⭐⭐ <span>(234)</span></div>
+                  <div class="price-row"><s class="price-old">R$ 799</s><strong class="price-new">R$ 549</strong></div>
+                  <span class="btn-buy">🛒 Comprar</span>
+                </div>
+              </a>
+
+              <a href="../produtos/produtos.html?id=13" class="prod-card" data-id="13" style="text-decoration:none;color:inherit">
+                <span class="prod-badge" style="background:#22C55E">Novo</span>
+                <button class="prod-fav" aria-label="Favoritar" onclick="event.preventDefault()">♡</button>
+                <div class="prod-img">📺</div>
+                <div class="prod-info">
+                  <p class="prod-name">Monitor LG UltraGear 27" 4K 144Hz OLED</p>
+                  <div class="prod-stars">⭐⭐⭐⭐⭐ <span>(67)</span></div>
+                  <div class="price-row"><s class="price-old">R$ 5.499</s><strong class="price-new">R$ 3.899</strong></div>
+                  <span class="btn-buy">🛒 Comprar</span>
+                </div>
+              </a>
+
+              <a href="../produtos/produtos.html?id=14" class="prod-card" data-id="14" style="text-decoration:none;color:inherit">
+                <button class="prod-fav" aria-label="Favoritar" onclick="event.preventDefault()">♡</button>
+                <div class="prod-img">💡</div>
+                <div class="prod-info">
+                  <p class="prod-name">Philips Hue Kit Inicial 4 Lâmpadas + Hub</p>
+                  <div class="prod-stars">⭐⭐⭐⭐☆ <span>(312)</span></div>
+                  <div class="price-row"><s class="price-old">R$ 1.199</s><strong class="price-new">R$ 799</strong></div>
+                  <span class="btn-buy">🛒 Comprar</span>
+                </div>
+              </a>
+
+              <a href="../produtos/produtos.html?id=15" class="prod-card" data-id="15" style="text-decoration:none;color:inherit">
+                <button class="prod-fav" aria-label="Favoritar" onclick="event.preventDefault()">♡</button>
+                <div class="prod-img">⌚</div>
+                <div class="prod-info">
+                  <p class="prod-name">Apple Watch Ultra 2 Titanium 49mm GPS+Cellular</p>
+                  <div class="prod-stars">⭐⭐⭐⭐⭐ <span>(445)</span></div>
+                  <div class="price-row"><s class="price-old">R$ 6.999</s><strong class="price-new">R$ 5.299</strong></div>
+                  <span class="btn-buy">🛒 Comprar</span>
+                </div>
+              </a>
+
+            </div><!-- /carousel-track -->
+          </div>
+          <button class="car-btn car-next" id="featNext" aria-label="Próximo">&#8250;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── GAMER SECTION ── -->
+    <section class="section fade-up" id="gamerSection">
+      <div class="section-inner">
+        <div class="gamer-box">
+          <div class="gamer-glow"></div>
+          <div class="gamer-content">
+            <span class="gamer-tag">🎮 Gamer Zone</span>
+            <h2 class="gamer-title">O Mundo Gamer<br>Está Aqui</h2>
+            <p class="gamer-sub">Os melhores setups, consoles e jogos para você dominar</p>
+            <div class="gamer-grid">
+
+              <a href="../produtos/produtos.html?categoria=pcs" class="gamer-card" tabindex="0" style="text-decoration:none">
+                <span class="gamer-icon">🖥️</span>
+                <strong>PCs Gamer</strong>
+                <small>240+ produtos</small>
+              </a>
+
+              <a href="../produtos/produtos.html?categoria=consoles" class="gamer-card" tabindex="0" style="text-decoration:none">
+                <span class="gamer-icon">🎮</span>
+                <strong>Consoles</strong>
+                <small>PS5, Xbox, Switch</small>
+              </a>
+
+              <a href="../produtos/produtos.html?categoria=giftcards" class="gamer-card" tabindex="0" style="text-decoration:none">
+                <span class="gamer-icon">🃏</span>
+                <strong>Gift Cards</strong>
+                <small>PSN, Xbox, Steam</small>
+              </a>
+
+              <a href="../produtos/produtos.html?categoria=gamepass" class="gamer-card" tabindex="0" style="text-decoration:none">
+                <span class="gamer-icon">☁️</span>
+                <strong>Game Pass</strong>
+                <small>Ultimate, Core, PC</small>
+              </a>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── BENEFÍCIOS ── -->
+    <section class="section fade-up" id="benefitsSection">
+      <div class="section-inner">
+        <div class="section-header">
+          <h2 class="section-title">Por que <span>TechBuild?</span></h2>
+        </div>
+        <div class="benefits-grid">
+          <div class="benefit-card"><span class="benefit-icon">🚚</span><h3>Frete Grátis</h3><p>Em compras acima de R$ 299. Entrega em todo o Brasil em até 5 dias úteis.</p></div>
+          <div class="benefit-card"><span class="benefit-icon">🔒</span><h3>Compra 100% Segura</h3><p>Pagamentos criptografados com SSL. Seus dados sempre protegidos.</p></div>
+          <div class="benefit-card"><span class="benefit-icon">💬</span><h3>Suporte 24/7</h3><p>Nossa equipe está disponível todos os dias para te ajudar no que precisar.</p></div>
+          <div class="benefit-card"><span class="benefit-icon">⚡</span><h3>Produtos Digitais Instantâneos</h3><p>Chaves, gift cards e licenças entregues na hora, no seu e-mail.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── NEWSLETTER ── -->
+    <section class="section fade-up" id="newsletterSection">
+      <div class="section-inner">
+        <div class="newsletter-box">
+          <h2>Fique por Dentro das Melhores Ofertas</h2>
+          <p>Cadastre seu e-mail e receba promoções exclusivas, lançamentos e cupons de desconto</p>
+          <div class="news-form">
+            <input type="email" id="newsEmail" class="news-input" placeholder="Seu melhor e-mail..." />
+            <button class="btn-news" id="newsBtn">Quero Ofertas! 🎁</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ═══════════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════════ -->
+  <footer id="siteFooter">
+    <div class="footer-inner">
+      <div class="footer-grid">
+
+        <div class="footer-brand-col">
+          <div class="footer-logo">🔧 TechBuild<span>Store</span></div>
+          <p>O marketplace de tecnologia mais completo do Brasil. Os melhores produtos, os menores preços e a melhor experiência de compra.</p>
+          <div class="social-row">
+            <button class="social-btn" aria-label="Twitter/X">𝕏</button>
+            <button class="social-btn" aria-label="Facebook">f</button>
+            <button class="social-btn" aria-label="Instagram">📸</button>
+            <button class="social-btn" aria-label="YouTube">▶</button>
+            <button class="social-btn" aria-label="LinkedIn">in</button>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Links Rápidos</h4>
+          <ul>
+            <li><a href="#">Sobre nós</a></li>
+            <li><a href="#">Trabalhe conosco</a></li>
+            <li><a href="#">Blog TechBuild</a></li>
+            <li><a href="#">Programa de afiliados</a></li>
+            <li><a href="#">Anuncie aqui</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Atendimento</h4>
+          <ul>
+            <li><a href="../suporte/support.html">Central de ajuda</a></li>
+            <li><a href="#">Rastrear pedido</a></li>
+            <li><a href="#">Trocas e devoluções</a></li>
+            <li><a href="#">Garantia</a></li>
+            <li><a href="../suporte/support.html">Fale conosco</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="../termos_privacidade/privacidade.html">Política de privacidade</a></li>
+            <li><a href="../termos_privacidade/termos.html">Termos de uso</a></li>
+            <li><a href="../termos_privacidade/privacidade.html">Cookies</a></li>
+            <li><a href="../termos_privacidade/privacidade.html">LGPD</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <span class="footer-copy">© 2026 TechBuild Store. Todos os direitos reservados.</span>
+        <div class="payment-badges">
+          <span>VISA</span><span>MC</span><span>PIX</span><span>Boleto</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ── SCRIPTS ── -->
+  <script src="scripts.js"></script>
+
+</body>
+</html>

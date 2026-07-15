@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Política de Privacidade — TechBuild Store</title>
+  <meta name="description" content="Política de Privacidade da TechBuild Store. Saiba como coletamos, usamos e protegemos seus dados pessoais." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    html { font-size:16px; scroll-behavior:smooth; }
+    body { font-family:'DM Sans',sans-serif; line-height:1.7; overflow-x:hidden; transition:background .3s,color .3s; }
+    a { text-decoration:none; color:inherit; }
+    button { cursor:pointer; border:none; background:none; font-family:inherit; }
+    ul, ol { list-style:none; }
+
+    body.light {
+      --bg:#ffffff; --bg2:#f8fafc; --bg3:#f1f5f9;
+      --text:#0f172a; --text2:#475569; --text3:#94a3b8;
+      --primary:#2563EB; --primary2:#1d4ed8; --accent:#22C55E;
+      --card:#ffffff; --border:#e2e8f0;
+      --shadow:rgba(0,0,0,.08); --shadow-lg:rgba(0,0,0,.14);
+    }
+    body.dark {
+      --bg:#0B0B0B; --bg2:#111111; --bg3:#1a1a1a;
+      --text:#f1f5f9; --text2:#94a3b8; --text3:#475569;
+      --primary:#7F1D1D; --primary2:#991b1b; --accent:#B91C1C;
+      --card:#161616; --border:#2a2a2a;
+      --shadow:rgba(0,0,0,.4); --shadow-lg:rgba(0,0,0,.6);
+    }
+
+    .toast { position:fixed; bottom:28px; right:28px; background:var(--primary); color:#fff; padding:12px 22px; border-radius:12px; font-size:14px; font-weight:600; z-index:9999; opacity:0; transform:translateY(10px); transition:opacity .3s,transform .3s; pointer-events:none; }
+    .toast.show { opacity:1; transform:translateY(0); }
+
+    header { position:sticky; top:0; z-index:800; background:var(--bg); border-bottom:1px solid var(--border); backdrop-filter:blur(14px); }
+    .header-inner { max-width:1200px; margin:0 auto; padding:0 24px; height:64px; display:flex; align-items:center; justify-content:space-between; gap:16px; }
+    .logo { display:flex; align-items:center; gap:8px; font-family:'Syne',sans-serif; font-weight:800; font-size:20px; color:var(--primary); }
+    .logo-icon { width:34px; height:34px; background:var(--primary); border-radius:9px; display:flex; align-items:center; justify-content:center; font-size:17px; color:#fff; }
+    .logo-accent { color:var(--accent); }
+    .header-right { display:flex; align-items:center; gap:10px; }
+    .nav-btn { width:40px; height:40px; border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:18px; color:var(--text2); transition:background .2s,color .2s; }
+    .nav-btn:hover { background:var(--bg2); color:var(--primary); }
+    .back-link { font-size:13px; font-weight:600; color:var(--text2); padding:8px 16px; border-radius:20px; border:1px solid var(--border); transition:color .2s,border-color .2s; }
+    .back-link:hover { color:var(--primary); border-color:var(--primary); }
+
+    /* Hero — verde/teal para diferenciar dos Termos */
+    .doc-hero { background:linear-gradient(135deg, #065f46 0%, #059669 60%, #10b981 100%); padding:56px 24px; text-align:center; }
+    body.dark .doc-hero { background:linear-gradient(135deg, #1a0808 0%, #7F1D1D 60%, #991b1b 100%); }
+    .doc-hero-icon { font-size:52px; display:block; margin-bottom:16px; }
+    .doc-hero-title { font-family:'Syne',sans-serif; font-size:clamp(28px,4vw,42px); font-weight:800; color:#fff; margin-bottom:12px; }
+    .doc-hero-sub { color:rgba(255,255,255,.75); font-size:15px; max-width:560px; margin:0 auto 20px; }
+    .doc-hero-meta { display:flex; align-items:center; justify-content:center; gap:20px; flex-wrap:wrap; }
+    .doc-meta-item { background:rgba(255,255,255,.15); border:1px solid rgba(255,255,255,.25); border-radius:20px; padding:6px 16px; font-size:12px; font-weight:600; color:rgba(255,255,255,.9); }
+
+    .doc-layout { max-width:1200px; margin:0 auto; padding:48px 24px; display:grid; grid-template-columns:260px 1fr; gap:48px; align-items:start; }
+
+    .doc-toc { position:sticky; top:80px; background:var(--bg2); border:1px solid var(--border); border-radius:20px; padding:24px; }
+    .toc-title { font-family:'Syne',sans-serif; font-size:14px; font-weight:700; color:var(--text); text-transform:uppercase; letter-spacing:.07em; margin-bottom:16px; }
+    .toc-list { display:flex; flex-direction:column; gap:4px; }
+    .toc-item { font-size:13px; color:var(--text2); padding:7px 12px; border-radius:8px; transition:background .2s,color .2s; cursor:pointer; }
+    .toc-item:hover, .toc-item.active { background:var(--primary); color:#fff; }
+    .toc-divider { height:1px; background:var(--border); margin:10px 0; }
+
+    .doc-content { min-width:0; }
+
+    .lgpd-alert { display:flex; align-items:flex-start; gap:14px; background:rgba(5,150,105,.07); border:1px solid rgba(5,150,105,.25); border-radius:14px; padding:18px 20px; margin-bottom:40px; }
+    body.dark .lgpd-alert { background:rgba(127,29,29,.1); border-color:rgba(127,29,29,.3); }
+    .lgpd-alert-icon { font-size:22px; flex-shrink:0; margin-top:2px; }
+    .lgpd-alert p { font-size:13px; color:var(--text2); line-height:1.6; }
+    .lgpd-alert strong { color:var(--text); }
+
+    /* Cards de direitos LGPD */
+    .rights-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:16px; margin:20px 0; }
+    .right-card { background:var(--bg2); border:1px solid var(--border); border-radius:14px; padding:18px; transition:border-color .3s,transform .2s; }
+    .right-card:hover { border-color:var(--primary); transform:translateY(-3px); }
+    .right-card-icon { font-size:28px; margin-bottom:10px; display:block; }
+    .right-card-title { font-size:13px; font-weight:700; color:var(--text); margin-bottom:6px; }
+    .right-card-desc { font-size:12px; color:var(--text2); line-height:1.5; }
+
+    .doc-section { margin-bottom:48px; scroll-margin-top:90px; }
+    .doc-section-num { display:inline-block; background:var(--primary); color:#fff; font-family:'Syne',sans-serif; font-size:11px; font-weight:700; padding:3px 10px; border-radius:20px; text-transform:uppercase; letter-spacing:.07em; margin-bottom:10px; }
+    .doc-section h2 { font-family:'Syne',sans-serif; font-size:22px; font-weight:800; color:var(--text); margin-bottom:16px; padding-bottom:12px; border-bottom:2px solid var(--border); }
+    .doc-section p { font-size:15px; color:var(--text2); margin-bottom:14px; }
+    .doc-section p:last-child { margin-bottom:0; }
+    .doc-list { margin:12px 0 14px 0; display:flex; flex-direction:column; gap:8px; }
+    .doc-list li { font-size:15px; color:var(--text2); padding-left:20px; position:relative; }
+    .doc-list li::before { content:'›'; position:absolute; left:0; color:var(--primary); font-weight:700; }
+    .doc-highlight { background:var(--bg2); border-left:4px solid var(--primary); border-radius:0 12px 12px 0; padding:16px 20px; margin:16px 0; }
+    .doc-highlight p { font-size:14px; color:var(--text2); margin:0; }
+    .doc-highlight strong { color:var(--text); }
+
+    .doc-table-wrap { overflow-x:auto; margin:16px 0; }
+    .doc-table { width:100%; border-collapse:collapse; font-size:14px; }
+    .doc-table th { background:var(--primary); color:#fff; font-weight:600; padding:12px 16px; text-align:left; font-size:13px; }
+    .doc-table td { padding:11px 16px; color:var(--text2); border-bottom:1px solid var(--border); vertical-align:top; }
+    .doc-table tr:last-child td { border-bottom:none; }
+    .doc-table tr:nth-child(even) td { background:var(--bg2); }
+
+    .contact-card { background:var(--bg2); border:1px solid var(--border); border-radius:16px; padding:24px; display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-top:16px; }
+    .contact-item { display:flex; flex-direction:column; gap:4px; }
+    .contact-item span:first-child { font-size:11px; font-weight:700; color:var(--text3); text-transform:uppercase; letter-spacing:.07em; }
+    .contact-item a, .contact-item span:last-child { font-size:14px; color:var(--primary); font-weight:600; }
+
+    .doc-nav-bar { display:flex; align-items:center; justify-content:space-between; background:var(--bg2); border:1px solid var(--border); border-radius:16px; padding:20px 24px; margin-top:48px; flex-wrap:wrap; gap:12px; }
+    .doc-nav-label { font-size:12px; color:var(--text3); text-transform:uppercase; letter-spacing:.07em; margin-bottom:4px; }
+    .doc-nav-link { font-family:'Syne',sans-serif; font-size:15px; font-weight:700; color:var(--primary); }
+    .doc-nav-link:hover { text-decoration:underline; }
+
+    .btn-top { position:fixed; bottom:28px; left:28px; width:44px; height:44px; border-radius:50%; background:var(--primary); color:#fff; font-size:20px; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 16px var(--shadow-lg); opacity:0; transform:translateY(10px); transition:opacity .3s,transform .3s; pointer-events:none; z-index:800; }
+    .btn-top.show { opacity:1; transform:translateY(0); pointer-events:auto; }
+
+    footer { background:var(--bg2); border-top:1px solid var(--border); padding:32px 24px; text-align:center; }
+    .footer-copy { font-size:13px; color:var(--text3); }
+
+    @media (max-width:900px) { .doc-layout { grid-template-columns:1fr; } .doc-toc { position:static; } }
+    @media (max-width:600px) { .rights-grid { grid-template-columns:1fr 1fr; } }
+    @media (max-width:480px) { .contact-card { grid-template-columns:1fr; } .rights-grid { grid-template-columns:1fr; } .doc-hero { padding:40px 16px; } }
+  </style>
+</head>
+<body class="light">
+
+  <div class="toast" id="toast"></div>
+  <button class="btn-top" id="btnTop" aria-label="Voltar ao topo">↑</button>
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-inner">
+      <a href="../home/index.html" class="logo">
+        <div class="logo-icon">🔧</div>
+        TechBuild<span class="logo-accent">Store</span>
+      </a>
+      <div class="header-right">
+        <button class="nav-btn" id="themeBtn" title="Alternar tema">🌙</button>
+        <a href="../home/index.html" class="back-link">← Voltar à loja</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <div class="doc-hero">
+    <span class="doc-hero-icon">🔒</span>
+    <h1 class="doc-hero-title">Política de Privacidade</h1>
+    <p class="doc-hero-sub">Transparência total sobre como coletamos, usamos e protegemos seus dados pessoais, em conformidade com a LGPD.</p>
+    <div class="doc-hero-meta">
+      <span class="doc-meta-item">📅 Última atualização: 30 de maio de 2026</span>
+      <span class="doc-meta-item">📌 Versão 2.1</span>
+      <span class="doc-meta-item">⚖️ LGPD compliant</span>
+    </div>
+  </div>
+
+  <!-- CONTEÚDO -->
+  <div class="doc-layout">
+
+    <!-- ÍNDICE -->
+    <aside class="doc-toc">
+      <div class="toc-title">📑 Índice</div>
+      <div class="toc-list">
+        <div class="toc-item" onclick="scrollTo('p1')">1. Controlador dos Dados</div>
+        <div class="toc-item" onclick="scrollTo('p2')">2. Dados que Coletamos</div>
+        <div class="toc-item" onclick="scrollTo('p3')">3. Finalidade do Tratamento</div>
+        <div class="toc-item" onclick="scrollTo('p4')">4. Base Legal (LGPD)</div>
+        <div class="toc-item" onclick="scrollTo('p5')">5. Compartilhamento</div>
+        <div class="toc-item" onclick="scrollTo('p6')">6. Retenção dos Dados</div>
+        <div class="toc-item" onclick="scrollTo('p7')">7. Seus Direitos (LGPD)</div>
+        <div class="toc-item" onclick="scrollTo('p8')">8. Segurança</div>
+        <div class="toc-item" onclick="scrollTo('p9')">9. Cookies</div>
+        <div class="toc-item" onclick="scrollTo('p10')">10. Transferência Internacional</div>
+        <div class="toc-item" onclick="scrollTo('p11')">11. Menores de Idade</div>
+        <div class="toc-item" onclick="scrollTo('p12')">12. DPO e Contato</div>
+        <div class="toc-divider"></div>
+        <div class="toc-item" onclick="window.location.href='termos.html'">📋 Termos de Uso →</div>
+      </div>
+    </aside>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="doc-content">
+
+      <div class="lgpd-alert">
+        <span class="lgpd-alert-icon">🛡️</span>
+        <p>Esta Política de Privacidade foi elaborada em conformidade com a <strong>Lei Geral de Proteção de Dados (LGPD — Lei nº 13.709/2018)</strong>. Ela descreve como a TechBuild Store coleta, trata, armazena e compartilha seus dados pessoais, além de informar seus direitos como titular de dados. Ao usar nossa Plataforma, você concorda com este tratamento.</p>
+      </div>
+
+      <!-- 1 -->
+      <div class="doc-section" id="p1">
+        <span class="doc-section-num">Artigo 1</span>
+        <h2>Controlador dos Dados Pessoais</h2>
+        <p>O controlador dos seus dados pessoais é:</p>
+        <div class="contact-card">
+          <div class="contact-item"><span>🏢 Razão Social</span><span>TechBuild Store Ltda.</span></div>
+          <div class="contact-item"><span>🪪 CNPJ</span><span>00.000.000/0001-00</span></div>
+          <div class="contact-item"><span>📍 Endereço</span><span>Medianeira — PR, Brasil</span></div>
+          <div class="contact-item"><span>📧 E-mail DPO</span><a href="mailto:privacidade@techbuildstore.com.br">privacidade@techbuildstore.com.br</a></div>
+        </div>
+        <p style="margin-top:16px">O Encarregado de Proteção de Dados (DPO) pode ser contatado diretamente pelo e-mail acima para questões relacionadas ao tratamento de dados pessoais.</p>
+      </div>
+
+      <!-- 2 -->
+      <div class="doc-section" id="p2">
+        <span class="doc-section-num">Artigo 2</span>
+        <h2>Dados Pessoais que Coletamos</h2>
+        <p>Coletamos diferentes categorias de dados dependendo da sua interação com a Plataforma:</p>
+        <div class="doc-table-wrap">
+          <table class="doc-table">
+            <thead>
+              <tr><th>Categoria</th><th>Dados Coletados</th><th>Quando</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Identificação</strong></td><td>Nome completo, CPF, data de nascimento</td><td>Cadastro / compra</td></tr>
+              <tr><td><strong>Contato</strong></td><td>E-mail, telefone, WhatsApp</td><td>Cadastro</td></tr>
+              <tr><td><strong>Endereço</strong></td><td>CEP, logradouro, número, complemento, bairro, cidade, UF</td><td>Compra / entrega</td></tr>
+              <tr><td><strong>Financeiro</strong></td><td>Dados de pagamento tokenizados (não armazenamos número completo do cartão)</td><td>Pagamento</td></tr>
+              <tr><td><strong>Navegação</strong></td><td>IP, dispositivo, navegador, páginas visitadas, tempo de permanência</td><td>Uso da Plataforma</td></tr>
+              <tr><td><strong>Comportamental</strong></td><td>Produtos visualizados, buscas, favoritos, histórico de compras</td><td>Uso da Plataforma</td></tr>
+              <tr><td><strong>Comunicações</strong></td><td>Mensagens de suporte, avaliações de produtos</td><td>Interações</td></tr>
+              <tr><td><strong>Localização</strong></td><td>Localização aproximada (via IP) para cálculo de frete</td><td>Uso da Plataforma</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="doc-highlight">
+          <p><strong>Dados sensíveis:</strong> Não coletamos intencionalmente dados sensíveis (origem racial, convicções religiosas, dados de saúde, etc.) conforme definido no art. 5º, II, da LGPD. Caso nos envie tais informações inadvertidamente, solicitaremos sua exclusão imediata.</p>
+        </div>
+      </div>
+
+      <!-- 3 -->
+      <div class="doc-section" id="p3">
+        <span class="doc-section-num">Artigo 3</span>
+        <h2>Finalidade do Tratamento de Dados</h2>
+        <p>Utilizamos seus dados pessoais para as seguintes finalidades:</p>
+        <ul class="doc-list">
+          <li><strong>Execução do contrato:</strong> Processamento de pedidos, pagamentos, entrega e suporte pós-venda</li>
+          <li><strong>Gestão de conta:</strong> Criação, manutenção e segurança da conta do usuário</li>
+          <li><strong>Comunicações transacionais:</strong> Confirmações de pedido, atualizações de entrega e notificações de segurança</li>
+          <li><strong>Marketing (com consentimento):</strong> Envio de ofertas, newsletters e conteúdos personalizados</li>
+          <li><strong>Melhoria do serviço:</strong> Análise de uso para aperfeiçoamento da Plataforma, personalização da experiência</li>
+          <li><strong>Prevenção à fraude:</strong> Detecção e prevenção de atividades fraudulentas e proteção da segurança</li>
+          <li><strong>Cumprimento legal:</strong> Atendimento a obrigações legais e regulatórias (ex.: emissão de nota fiscal)</li>
+          <li><strong>Exercício de direitos:</strong> Defesa em processos judiciais, administrativos ou arbitrais</li>
+        </ul>
+      </div>
+
+      <!-- 4 -->
+      <div class="doc-section" id="p4">
+        <span class="doc-section-num">Artigo 4</span>
+        <h2>Base Legal para Tratamento (LGPD)</h2>
+        <p>Todo tratamento de dados realizado pela TechBuild Store possui base legal definida na LGPD (art. 7º e art. 11):</p>
+        <div class="doc-table-wrap">
+          <table class="doc-table">
+            <thead>
+              <tr><th>Finalidade</th><th>Base Legal (LGPD)</th><th>Artigo</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Processamento de pedidos e entregas</td><td>Execução de contrato</td><td>Art. 7º, V</td></tr>
+              <tr><td>Emissão de nota fiscal</td><td>Obrigação legal</td><td>Art. 7º, II</td></tr>
+              <tr><td>Prevenção à fraude e segurança</td><td>Legítimo interesse</td><td>Art. 7º, IX</td></tr>
+              <tr><td>Envio de e-mails de marketing</td><td>Consentimento</td><td>Art. 7º, I</td></tr>
+              <tr><td>Personalização da experiência</td><td>Legítimo interesse / Consentimento</td><td>Art. 7º, I e IX</td></tr>
+              <tr><td>Análise estatística e melhoria</td><td>Legítimo interesse</td><td>Art. 7º, IX</td></tr>
+              <tr><td>Defesa em processos judiciais</td><td>Exercício regular de direitos</td><td>Art. 7º, VI</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 5 -->
+      <div class="doc-section" id="p5">
+        <span class="doc-section-num">Artigo 5</span>
+        <h2>Compartilhamento de Dados</h2>
+        <p>A TechBuild Store pode compartilhar seus dados pessoais com terceiros nas seguintes hipóteses e condições:</p>
+        <ul class="doc-list">
+          <li><strong>Operadoras de pagamento:</strong> Gateways de pagamento certificados (PCI-DSS) para processamento seguro de transações</li>
+          <li><strong>Transportadoras e Correios:</strong> Dados necessários para entrega dos produtos (nome, endereço, telefone)</li>
+          <li><strong>Provedores de tecnologia:</strong> Serviços de hospedagem, análise, e-mail e segurança (sob contrato de proteção de dados)</li>
+          <li><strong>Parceiros de marketing:</strong> Plataformas de anúncios e e-mail marketing (somente com seu consentimento e dados minimizados)</li>
+          <li><strong>Autoridades públicas:</strong> Quando exigido por lei, decisão judicial ou regulação aplicável</li>
+          <li><strong>Auditores e assessores jurídicos:</strong> Em caso de necessidade legal ou defesa de direitos</li>
+        </ul>
+        <p>Não vendemos, alugamos ou comercializamos seus dados pessoais com terceiros para fins próprios. Todos os terceiros que recebem dados são obrigados contratualmente a protegê-los em conformidade com a LGPD.</p>
+        <div class="doc-highlight">
+          <p><strong>Não vendemos seus dados:</strong> A TechBuild Store nunca venderá seus dados pessoais a anunciantes ou terceiros para uso em campanhas de terceiros sem sua autorização expressa.</p>
+        </div>
+      </div>
+
+      <!-- 6 -->
+      <div class="doc-section" id="p6">
+        <span class="doc-section-num">Artigo 6</span>
+        <h2>Prazo de Retenção dos Dados</h2>
+        <p>Mantemos seus dados pessoais apenas pelo tempo necessário para as finalidades indicadas ou conforme exigido por lei:</p>
+        <div class="doc-table-wrap">
+          <table class="doc-table">
+            <thead>
+              <tr><th>Tipo de Dado</th><th>Prazo de Retenção</th><th>Fundamento</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Dados de conta ativa</td><td>Enquanto a conta estiver ativa</td><td>Execução do contrato</td></tr>
+              <tr><td>Dados de conta encerrada</td><td>Até 5 anos após o encerramento</td><td>Obrigação legal / litígios</td></tr>
+              <tr><td>Dados fiscais e de pedidos</td><td>5 anos (prazo prescricional tributário)</td><td>Código Tributário Nacional</td></tr>
+              <tr><td>Logs de acesso</td><td>6 meses</td><td>Marco Civil da Internet (art. 15)</td></tr>
+              <tr><td>Dados de marketing (com consentimento)</td><td>Até revogação do consentimento</td><td>LGPD art. 7º, I</td></tr>
+              <tr><td>Registros de transações financeiras</td><td>10 anos</td><td>Lei Anti-Lavagem (Lei 9.613/98)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Após o prazo de retenção aplicável, os dados são anonimizados ou eliminados de forma segura, impossibilitando a identificação do titular.</p>
+      </div>
+
+      <!-- 7 -->
+      <div class="doc-section" id="p7">
+        <span class="doc-section-num">Artigo 7</span>
+        <h2>Seus Direitos como Titular (LGPD)</h2>
+        <p>Em conformidade com o <strong>Capítulo III da LGPD</strong> (arts. 17 a 22), você possui os seguintes direitos em relação aos seus dados pessoais:</p>
+        <div class="rights-grid">
+          <div class="right-card">
+            <span class="right-card-icon">👁️</span>
+            <div class="right-card-title">Acesso</div>
+            <div class="right-card-desc">Solicitar confirmação da existência de tratamento e acesso aos seus dados</div>
+          </div>
+          <div class="right-card">
+            <span class="right-card-icon">✏️</span>
+            <div class="right-card-title">Correção</div>
+            <div class="right-card-desc">Corrigir dados incompletos, inexatos ou desatualizados</div>
+          </div>
+          <div class="right-card">
+            <span class="right-card-icon">🗑️</span>
+            <div class="right-card-title">Eliminação</div>
+            <div class="right-card-desc">Solicitar a exclusão dos dados tratados com base em consentimento</div>
+          </div>
+          <div class="right-card">
+            <span class="right-card-icon">🚫</span>
+            <div class="right-card-title">Oposição</div>
+            <div class="right-card-desc">Opor-se ao tratamento realizado por legítimo interesse</div>
+          </div>
+          <div class="right-card">
+            <span class="right-card-icon">📦</span>
+            <div class="right-card-title">Portabilidade</div>
+            <div class="right-card-desc">Receber seus dados em formato estruturado e interoperável</div>
+          </div>
+          <div class="right-card">
+            <span class="right-card-icon">🔍</span>
+            <div class="right-card-title">Informação</div>
+            <div class="right-card-desc">Saber com quem seus dados foram compartilhados</div>
+          </div>
+          <div class="right-card">
+            <span class="right-card-icon">↩️</span>
+            <div class="right-card-title">Revogação</div>
+            <div class="right-card-desc">Retirar o consentimento a qualquer momento, sem prejuízo</div>
+          </div>
+          <div class="right-card">
+            <span class="right-card-icon">⚖️</span>
+            <div class="right-card-title">Revisão</div>
+            <div class="right-card-desc">Solicitar revisão de decisões automatizadas que afetem seus interesses</div>
+          </div>
+        </div>
+        <p>Para exercer qualquer desses direitos, entre em contato com nosso DPO pelo e-mail <strong>privacidade@techbuildstore.com.br</strong> ou pelo painel "Minha Conta &gt; Privacidade". Responderemos em até <strong>15 dias</strong> corridos, conforme prazo da LGPD.</p>
+        <div class="doc-highlight">
+          <p><strong>ANPD:</strong> Caso considere que seus direitos não foram atendidos adequadamente, você tem o direito de peticionar à <strong>Autoridade Nacional de Proteção de Dados (ANPD)</strong> pelo site <a href="https://www.gov.br/anpd" target="_blank" rel="noopener" style="color:var(--primary);font-weight:600">gov.br/anpd</a>.</p>
+        </div>
+      </div>
+
+      <!-- 8 -->
+      <div class="doc-section" id="p8">
+        <span class="doc-section-num">Artigo 8</span>
+        <h2>Segurança dos Dados</h2>
+        <p>A TechBuild Store adota medidas técnicas e organizacionais adequadas para proteger seus dados pessoais contra acesso não autorizado, perda, destruição ou divulgação indevida:</p>
+        <ul class="doc-list">
+          <li><strong>Criptografia:</strong> Transmissão de dados via HTTPS/TLS e armazenamento de senhas com hash (bcrypt)</li>
+          <li><strong>Controle de acesso:</strong> Acesso interno baseado em função (RBAC), com autenticação multifator para sistemas críticos</li>
+          <li><strong>Monitoramento:</strong> Logs de acesso e monitoramento contínuo de atividades suspeitas</li>
+          <li><strong>Backups:</strong> Cópias de segurança regulares com criptografia e armazenamento geograficamente redundante</li>
+          <li><strong>Testes de segurança:</strong> Testes de penetração periódicos e avaliações de vulnerabilidade</li>
+          <li><strong>Treinamento:</strong> Capacitação regular dos colaboradores em segurança da informação e proteção de dados</li>
+          <li><strong>PCI-DSS:</strong> Conformidade com o padrão de segurança de dados do setor de cartões de pagamento</li>
+        </ul>
+        <p>Em caso de incidente de segurança que possa acarretar risco ou dano relevante aos titulares, notificaremos a ANPD e os titulares afetados no prazo de <strong>72 horas</strong>, conforme art. 48 da LGPD, com informações sobre a natureza do incidente e as medidas tomadas.</p>
+      </div>
+
+      <!-- 9 -->
+      <div class="doc-section" id="p9">
+        <span class="doc-section-num">Artigo 9</span>
+        <h2>Política de Cookies</h2>
+        <p>Utilizamos cookies e tecnologias similares para melhorar sua experiência na Plataforma. Ao acessar o site, você será informado sobre os tipos de cookies e poderá gerenciar suas preferências:</p>
+        <div class="doc-table-wrap">
+          <table class="doc-table">
+            <thead>
+              <tr><th>Tipo de Cookie</th><th>Finalidade</th><th>Obrigatório</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Essenciais</strong></td><td>Funcionamento básico do site (sessão, carrinho, login)</td><td>✅ Sim</td></tr>
+              <tr><td><strong>Analíticos</strong></td><td>Métricas de uso e desempenho (Google Analytics, etc.)</td><td>❌ Opcional</td></tr>
+              <tr><td><strong>Funcionais</strong></td><td>Preferências do usuário (tema, idioma, filtros)</td><td>❌ Opcional</td></tr>
+              <tr><td><strong>Marketing</strong></td><td>Personalização de anúncios e retargeting</td><td>❌ Opcional</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Você pode gerenciar e desativar cookies não essenciais a qualquer momento pelo painel de configurações do site ou pelas opções do seu navegador. A desativação de cookies essenciais pode afetar o funcionamento da Plataforma.</p>
+        <p>Cookies de terceiros (ex.: Google, Meta, Hotjar) estão sujeitos às políticas de privacidade dos respectivos fornecedores.</p>
+      </div>
+
+      <!-- 10 -->
+      <div class="doc-section" id="p10">
+        <span class="doc-section-num">Artigo 10</span>
+        <h2>Transferência Internacional de Dados</h2>
+        <p>Alguns de nossos fornecedores de tecnologia (como serviços de hospedagem em nuvem, análise e e-mail marketing) podem processar dados em servidores localizados fora do Brasil.</p>
+        <p>Quando realizamos transferências internacionais de dados, garantimos que elas ocorrem apenas para países ou organizações que proporcionem grau de proteção adequado, ou mediante:</p>
+        <ul class="doc-list">
+          <li>Cláusulas contratuais padrão aprovadas pela ANPD</li>
+          <li>Certificações de conformidade reconhecidas internacionalmente</li>
+          <li>Consentimento específico do titular, quando aplicável</li>
+        </ul>
+        <p>Os principais países onde dados podem ser processados incluem: Estados Unidos (AWS, Google Cloud) e Europa (GDPR compliant). Todos esses processadores estão sujeitos a contratos de proteção de dados adequados.</p>
+      </div>
+
+      <!-- 11 -->
+      <div class="doc-section" id="p11">
+        <span class="doc-section-num">Artigo 11</span>
+        <h2>Proteção de Menores de Idade</h2>
+        <p>A TechBuild Store não coleta intencionalmente dados pessoais de crianças (menores de 12 anos) sem o consentimento expresso e verificável dos pais ou responsáveis legais, em conformidade com o <strong>Estatuto da Criança e do Adolescente (ECA)</strong> e o art. 14 da LGPD.</p>
+        <p>Para adolescentes entre 12 e 17 anos, o cadastro e compras somente são permitidos com participação do responsável legal.</p>
+        <p>Caso identifiquemos que coletamos dados de criança sem consentimento adequado, eliminaremos tais dados imediatamente. Pais ou responsáveis que identifiquem tal situação devem nos contatar pelo e-mail <strong>privacidade@techbuildstore.com.br</strong>.</p>
+      </div>
+
+      <!-- 12 -->
+      <div class="doc-section" id="p12">
+        <span class="doc-section-num">Artigo 12</span>
+        <h2>Encarregado de Dados (DPO) e Contato</h2>
+        <p>Em conformidade com o art. 41 da LGPD, designamos um Encarregado de Proteção de Dados (DPO) responsável por:</p>
+        <ul class="doc-list">
+          <li>Aceitar reclamações e comunicações dos titulares</li>
+          <li>Prestar esclarecimentos e adotar providências</li>
+          <li>Interagir com a Autoridade Nacional de Proteção de Dados (ANPD)</li>
+          <li>Orientar os colaboradores sobre práticas de proteção de dados</li>
+        </ul>
+        <div class="contact-card">
+          <div class="contact-item"><span>👤 DPO Responsável</span><span>Departamento de Privacidade</span></div>
+          <div class="contact-item"><span>📧 E-mail DPO</span><a href="mailto:privacidade@techbuildstore.com.br">privacidade@techbuildstore.com.br</a></div>
+          <div class="contact-item"><span>⏱️ Tempo de Resposta</span><span>Até 15 dias corridos</span></div>
+          <div class="contact-item"><span>🌐 Portal</span><span>Minha Conta › Privacidade</span></div>
+        </div>
+        <p style="margin-top:16px">Para solicitações relacionadas aos seus direitos de titular, preencha o formulário disponível no painel "Minha Conta &gt; Privacidade &gt; Solicitar Direitos" ou envie e-mail detalhando sua solicitação e incluindo documento de identificação.</p>
+        <div class="doc-highlight">
+          <p><strong>Alterações nesta Política:</strong> Esta Política pode ser atualizada periodicamente para refletir mudanças em nossas práticas ou na legislação. Notificaremos os usuários cadastrados sobre alterações relevantes com, no mínimo, 10 (dez) dias de antecedência. A versão sempre atualizada estará disponível nesta página.</p>
+        </div>
+      </div>
+
+      <!-- NAV ENTRE DOCUMENTOS -->
+      <div class="doc-nav-bar">
+        <div>
+          <div class="doc-nav-label">Documento relacionado</div>
+          <a href="termos.html" class="doc-nav-link">📋 Termos de Uso →</a>
+        </div>
+        <div style="text-align:right">
+          <div class="doc-nav-label">Voltar para</div>
+          <a href="../home/index.html" class="doc-nav-link">🏠 Página inicial</a>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <p class="footer-copy">© 2026 TechBuild Store — CNPJ: 00.000.000/0001-00 — Todos os direitos reservados.</p>
+  </footer>
+
+  <script>
+    (function(){
+      const btn=document.getElementById('themeBtn'),body=document.body,KEY='tb_theme';
+      function apply(dark){body.classList.toggle('dark',dark);body.classList.toggle('light',!dark);if(btn)btn.textContent=dark?'☀️':'🌙';localStorage.setItem(KEY,dark?'dark':'light');}
+      const s=localStorage.getItem(KEY);s?apply(s==='dark'):apply(window.matchMedia('(prefers-color-scheme: dark)').matches);
+      btn?.addEventListener('click',()=>apply(!body.classList.contains('dark')));
+    })();
+
+    const sections=document.querySelectorAll('.doc-section');
+    const tocItems=document.querySelectorAll('.toc-item');
+    function scrollTo(id){document.getElementById(id)?.scrollIntoView({behavior:'smooth',block:'start'});}
+    const io=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){tocItems.forEach(t=>t.classList.remove('active'));const id=e.target.id;const match=[...tocItems].find(t=>t.getAttribute('onclick')?.includes(id));match?.classList.add('active');}});},{threshold:.4});
+    sections.forEach(s=>io.observe(s));
+
+    const btnTop=document.getElementById('btnTop');
+    window.addEventListener('scroll',()=>{btnTop.classList.toggle('show',window.scrollY>400);},{passive:true});
+    btnTop.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+  </script>
+</body>
+</html>

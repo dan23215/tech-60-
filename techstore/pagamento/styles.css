@@ -1,0 +1,203 @@
+/* Estilos específicos para a página de pagamento */
+
+.checkout-section {
+  margin-top: var(--nav-h);
+  padding: 48px 0;
+  background: var(--bg2);
+  min-height: 100vh;
+}
+
+.checkout-grid {
+  display: grid;
+  grid-template-columns: 1fr 400px;
+  gap: 32px;
+  align-items: start;
+}
+
+.checkout-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 32px;
+  margin-bottom: 24px;
+}
+
+.card-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 20px;
+  font-weight: 800;
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.card-title span {
+  width: 32px;
+  height: 32px;
+  background: var(--primary);
+  color: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+}
+
+/* Formulário */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group.full { grid-column: 1 / -1; }
+
+.checkout-card label { 
+  font-size: 13px; 
+  font-weight: 600; 
+  color: var(--text2); 
+}
+
+.checkout-card input, 
+.checkout-card select {
+  padding: 12px 16px;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.checkout-card input:focus { 
+  border-color: var(--primary); 
+}
+
+/* Métodos de Pagamento */
+.payment-options {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.pay-opt {
+  border: 1.5px solid var(--border);
+  border-radius: 16px;
+  padding: 16px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: var(--text2);
+}
+
+.pay-opt i { font-size: 24px; }
+.pay-opt span { font-size: 13px; font-weight: 700; }
+
+.pay-opt.active {
+  border-color: var(--primary);
+  background: rgba(37, 99, 235, 0.05);
+  color: var(--primary);
+}
+
+/* Resumo */
+.order-summary {
+  position: sticky;
+  top: calc(var(--nav-h) + 24px);
+}
+
+.summary-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 18px;
+  font-weight: 800;
+  margin-bottom: 20px;
+}
+
+.summary-total {
+  border-top: 1px solid var(--border);
+  padding-top: 16px;
+  margin-top: 16px;
+  display: flex;
+  justify-content: space-between;
+  font-weight: 800;
+  font-size: 20px;
+  color: var(--text);
+}
+
+.btn-finish {
+  width: 100%;
+  padding: 18px;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 16px;
+  font-weight: 800;
+  font-size: 16px;
+  margin-top: 24px;
+  cursor: pointer;
+  transition: transform 0.2s, filter 0.2s;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-finish:hover { 
+  transform: translateY(-2px); 
+  filter: brightness(1.1); 
+}
+
+.btn-finish:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* Modal de Sucesso */
+.modal-overlay {
+  position: fixed; 
+  inset: 0; 
+  background: rgba(0,0,0,0.8);
+  display: none; 
+  align-items: center; 
+  justify-content: center;
+  z-index: 9999; 
+  backdrop-filter: blur(8px);
+}
+
+.success-modal {
+  background: var(--card);
+  padding: 48px;
+  border-radius: 32px;
+  text-align: center;
+  max-width: 400px;
+  width: 90%;
+  animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes popIn { 
+  from { transform: scale(0.8); opacity: 0; } 
+  to { transform: scale(1); opacity: 1; } 
+}
+
+.success-icon { 
+  font-size: 64px; 
+  color: var(--accent); 
+  margin-bottom: 24px; 
+  display: block; 
+}
+
+@media (max-width: 992px) {
+  .checkout-grid { grid-template-columns: 1fr; }
+  .order-summary { position: static; }
+}

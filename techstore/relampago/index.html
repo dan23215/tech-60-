@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>⚡ Ofertas Relâmpago — TechBuild Store</title>
+  <meta name="description" content="Ofertas Relâmpago - Os melhores descontos do dia na TechBuild Store." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="../home/styles.css" />
+  <link rel="stylesheet" href="ofertas.css" />
+</head>
+<body class="light">
+
+  <!-- ─── OVERLAYS ─── -->
+  <div class="flash-overlay" id="flashOverlay"></div>
+  <div class="lightning-bolt" id="lightningBolt">⚡</div>
+  <div class="cart-fly" id="cartFly">🛒</div>
+  <div class="toast" id="toast"></div>
+
+  <!-- ═══════════════════════════════════════════
+       HEADER
+  ═══════════════════════════════════════════ -->
+  <header id="siteHeader">
+    <div class="header-inner">
+
+      <!-- Logo -->
+      <a href="../home/index.html" class="logo" aria-label="TechBuild Store">
+        <div class="logo-icon">🔧</div>
+        TechBuild<span class="logo-accent">Store</span>
+      </a>
+
+      <!-- Barra de busca -->
+      <div class="search-wrap" role="search">
+        <span class="search-icon">🔍</span>
+        <input
+          type="search"
+          id="searchInput"
+          class="search-input"
+          placeholder="Buscar ofertas..."
+          autocomplete="off"
+          aria-label="Buscar ofertas"
+        />
+        <div class="search-suggestions" id="searchSuggestions"></div>
+      </div>
+
+      <!-- Ações -->
+      <nav class="nav-actions" aria-label="Ações do usuário">
+        <a href="../notificacao/index (1).html" class="nav-btn hide-mob" id="notifBtn" title="Notificações">
+          🔔<span class="nav-badge"></span>
+        </a>
+        <a href="../favoritos/index (1).html" class="nav-btn hide-mob" id="favPageBtn" title="Favoritos">❤️</a>
+        <a href="../carrinho/carrinho.html" class="nav-btn" id="cartBtn" title="Carrinho">
+          🛒<span class="cart-count" id="cartCount" style="display:none">0</span>
+        </a>
+        <button class="nav-btn" id="themeBtn" title="Alternar tema">🌙</button>
+        <a href="../gamer/gamer.html" class="btn-login hide-mob" style="background:var(--accent);white-space:nowrap">🎮 Zona Gamer</a>
+        <a href="../perfil/profile.html" class="btn-login hide-mob">👤 Perfil</a>
+        <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </nav>
+
+    </div>
+  </header>
+
+  <!-- Menu mobile -->
+  <nav class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <div class="mob-inner">
+      <a href="../home/index.html" class="mob-link">🏠 Início</a>
+      <a href="../categoria/computadores.html" class="mob-link">💻 Computadores</a>
+      <a href="../categoria/smartphones.html" class="mob-link">📱 Smartphones</a>
+      <a href="../categoria/games.html" class="mob-link">🎮 Games</a>
+      <a href="../categoria/consoles.html" class="mob-link">🎮 Consoles</a>
+      <a href="../categoria/drones.html" class="mob-link">🚁 Drones</a>
+      <a href="../categoria/audio.html" class="mob-link">🎧 Áudio</a>
+      <a href="../categoria/casa-inteligente.html" class="mob-link">🏠 Casa Inteligente</a>
+      <a href="../gamer/gamer.html" class="mob-link">⚡ Zona Gamer</a>
+      <a href="../ofertas/index.html" class="mob-link">⚡ Ofertas Relâmpago</a>
+      <a href="../profile/profile.html" class="mob-link">👤 Meu Perfil</a>
+      <a href="../favoritos/index.html" class="mob-link">❤️ Favoritos</a>
+      <a href="../notificacoes/index.html" class="mob-link">🔔 Notificações</a>
+      <a href="../gift-cards/index.html" class="mob-link">🎁 Gift Cards</a>
+      <a href="../login/login.html" class="btn-login" style="width:100%;padding:14px;margin-top:8px;display:flex;align-items:center;justify-content:center;">Entrar / Criar Conta</a>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════════════════════
+       MAIN
+  ═══════════════════════════════════════════ -->
+  <main id="mainContent">
+
+    <!-- ── HERO SECTION (HIGH IMPACT) ── -->
+    <section class="offers-hero" id="offersHero">
+      <div class="offers-hero-content">
+        <div class="offers-hero-text">
+          <span class="offers-hero-tag">⚡ OFERTA RELÂMPAGO</span>
+          <h1 class="offers-hero-title">Ofertas<br>Imperdíveis</h1>
+          <p class="offers-hero-subtitle">Descontos de até 50% em produtos selecionados</p>
+          <p class="offers-hero-urgency">⏰ Tempo limitado — Aproveite agora!</p>
+        </div>
+        <div class="offers-hero-emoji">⚡</div>
+      </div>
+    </section>
+
+    <!-- ── TIMER SECTION (HIGH IMPACT) ── -->
+    <section class="offers-timer-section" id="timerSection">
+      <div class="offers-timer-container">
+        <h2 class="offers-timer-title">
+          <span class="offers-timer-lightning">⚡</span>
+          Ofertas Relâmpago
+        </h2>
+        <div class="offers-timer-display" id="offersTimerDisplay">
+          <div class="offers-timer-unit">
+            <span class="offers-timer-value" id="tH">00</span>
+            <span class="offers-timer-label">Horas</span>
+          </div>
+          <span class="offers-timer-separator">:</span>
+          <div class="offers-timer-unit">
+            <span class="offers-timer-value" id="tM">00</span>
+            <span class="offers-timer-label">Minutos</span>
+          </div>
+          <span class="offers-timer-separator">:</span>
+          <div class="offers-timer-unit">
+            <span class="offers-timer-value" id="tS">00</span>
+            <span class="offers-timer-label">Segundos</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── FILTROS ── -->
+    <section class="offers-filters-section" id="filtersSection">
+      <div class="offers-filters-container">
+        <div class="offers-filter-group">
+          <label>Categoria:</label>
+          <select id="categoryFilter" class="offers-filter-select">
+            <option value="">Todas</option>
+            <option value="computadores">💻 Computadores</option>
+            <option value="smartphones">📱 Smartphones</option>
+            <option value="games">🎮 Games</option>
+            <option value="audio">🎧 Áudio</option>
+            <option value="casa">🏠 Casa Inteligente</option>
+          </select>
+        </div>
+
+        <div class="offers-filter-group">
+          <label>Desconto:</label>
+          <select id="discountFilter" class="offers-filter-select">
+            <option value="">Qualquer desconto</option>
+            <option value="10">10% ou mais</option>
+            <option value="20">20% ou mais</option>
+            <option value="30">30% ou mais</option>
+            <option value="50">50% ou mais</option>
+          </select>
+        </div>
+
+        <div class="offers-filter-group">
+          <label>Ordenar:</label>
+          <select id="sortFilter" class="offers-filter-select">
+            <option value="discount">Maior Desconto</option>
+            <option value="price-low">Menor Preço</option>
+            <option value="price-high">Maior Preço</option>
+            <option value="stock">Menos em Estoque</option>
+          </select>
+        </div>
+
+        <button id="resetFilters" class="offers-btn-reset">🔄 Limpar</button>
+      </div>
+    </section>
+
+    <!-- ── OFERTAS GRID ── -->
+    <section class="offers-grid-section" id="offersSection">
+      <div class="offers-grid-container">
+        <div class="offers-grid" id="offersGrid">
+          <!-- Ofertas serão inseridas via JS -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ═══════════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════════ -->
+  <footer id="siteFooter">
+    <div class="footer-inner">
+
+      <div class="footer-cols">
+
+        <div class="footer-col">
+          <h4>Sobre</h4>
+          <ul>
+            <li><a href="#">Sobre TechBuild</a></li>
+            <li><a href="#">Carreira</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">Imprensa</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Suporte</h4>
+          <ul>
+            <li><a href="../suporte/support.html">Central de Ajuda</a></li>
+            <li><a href="../suporte/support.html">Contato</a></li>
+            <li><a href="#">FAQ</a></li>
+            <li><a href="#">Rastreamento</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Políticas</h4>
+          <ul>
+            <li><a href="../termos_privacidade/privacidade.html">Privacidade</a></li>
+            <li><a href="../termos_privacidade/termos.html">Termos de Uso</a></li>
+            <li><a href="../termos_privacidade/termos.html">Cookies</a></li>
+            <li><a href="../termos_privacidade/termos.html">Devoluções</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Redes Sociais</h4>
+          <div class="social-links">
+            <a href="#" aria-label="Instagram">📱</a>
+            <a href="#" aria-label="Twitter">🐦</a>
+            <a href="#" aria-label="Facebook">👥</a>
+            <a href="#" aria-label="YouTube">📺</a>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 TechBuild Store. Todos os direitos reservados.</p>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="../home/index.html"></script>
+  <script src="ofertas.js"></script>
+</body>
+</html>

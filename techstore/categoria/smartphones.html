@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smartphones — TechBuild Store</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  
+  <!-- CSS -->
+  <link rel="stylesheet" href="categoria.css" />
+</head>
+<body class="light">
+
+  <!-- ─── TOAST ─── -->
+  <div class="toast" id="toast"></div>
+
+  <!-- ═══════════════════════════════════════════
+       HEADER
+  ═══════════════════════════════════════════ -->
+  <header id="siteHeader">
+    <div class="header-inner">
+      <!-- Logo -->
+      <a href="../home/index.html" class="logo" aria-label="TechBuild Store">
+        <div class="logo-icon">🔧</div>
+        TechBuild<span class="logo-accent">Store</span>
+      </a>
+
+      <!-- Barra de busca -->
+      <div class="search-wrap" role="search">
+        <span class="search-icon">🔍</span>
+        <input type="search" class="search-input" placeholder="Buscar smartphones..." aria-label="Buscar" />
+      </div>
+
+      <!-- Ações -->
+      <nav class="nav-actions">
+        <a href="../favoritos/index (1).html" class="nav-btn" title="Favoritos">❤️</a>
+        <a href="../carrinho/carrinho.html" class="nav-btn" title="Carrinho">🛒</a>
+        <a href="../notificacao/index (1).html" class="nav-btn hide-mob" title="Notificações">🔔</a>
+        
+        <button class="nav-btn" id="themeBtn" title="Alternar tema">🌙</button>
+
+        <a href="../perfil/profile.html" class="nav-btn hide-mob" title="Perfil">👤</a>
+
+        <button class="hamburger" id="hamburger">
+          <span></span><span></span><span></span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════════════════
+       MAIN CONTENT
+  ═══════════════════════════════════════════ -->
+  <main class="main-content">
+    
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+      <div class="breadcrumb-inner">
+        <a href="../home/index.html">Início</a>
+        <span>/</span>
+        <span>📱 Smartphones</span>
+      </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="hero-inner">
+        <div class="hero-content">
+          <h1>📱 Smartphones</h1>
+          <p>Os melhores dispositivos conectados para sua vida digital.</p>
+        </div>
+        <div class="hero-icon">📱</div>
+      </div>
+    </section>
+
+    <!-- Container Principal -->
+    <div class="category-container">
+      
+      <!-- Sidebar com Filtros -->
+      <aside class="sidebar-filters">
+        <div class="filter-section">
+          <h3 class="filter-title">Filtros</h3>
+          
+          <!-- Preço -->
+          <div class="filter-group">
+            <label class="filter-label">Faixa de Preço</label>
+            <select id="priceFilter" class="filter-select">
+              <option value="">Todos os preços</option>
+              <option value="0-1500">Até R$ 1.500</option>
+              <option value="1500-3000">R$ 1.500 - R$ 3.000</option>
+              <option value="3000-6000">R$ 3.000 - R$ 6.000</option>
+              <option value="6000">Acima de R$ 6.000</option>
+            </select>
+          </div>
+
+          <!-- Marca -->
+          <div class="filter-group">
+            <label class="filter-label">Marca</label>
+            <div class="filter-checkboxes">
+              <label class="checkbox-item">
+                <input type="checkbox" value="apple" class="brand-filter" />
+                <span>Apple</span>
+              </label>
+              <label class="checkbox-item">
+                <input type="checkbox" value="samsung" class="brand-filter" />
+                <span>Samsung</span>
+              </label>
+              <label class="checkbox-item">
+                <input type="checkbox" value="google" class="brand-filter" />
+                <span>Google Pixel</span>
+              </label>
+              <label class="checkbox-item">
+                <input type="checkbox" value="xiaomi" class="brand-filter" />
+                <span>Xiaomi</span>
+              </label>
+              <label class="checkbox-item">
+                <input type="checkbox" value="motorola" class="brand-filter" />
+                <span>Motorola</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Armazenamento -->
+          <div class="filter-group">
+            <label class="filter-label">Armazenamento</label>
+            <div class="filter-checkboxes">
+              <label class="checkbox-item">
+                <input type="checkbox" value="128gb" class="storage-filter" />
+                <span>128GB</span>
+              </label>
+              <label class="checkbox-item">
+                <input type="checkbox" value="256gb" class="storage-filter" />
+                <span>256GB</span>
+              </label>
+              <label class="checkbox-item">
+                <input type="checkbox" value="512gb" class="storage-filter" />
+                <span>512GB</span>
+              </label>
+              <label class="checkbox-item">
+                <input type="checkbox" value="1tb" class="storage-filter" />
+                <span>1TB+</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Memória RAM -->
+          <div class="filter-group">
+            <label class="filter-label">Memória RAM</label>
+            <select id="ramFilter" class="filter-select">
+              <option value="">Qualquer RAM</option>
+              <option value="6gb">6GB</option>
+              <option value="8gb">8GB</option>
+              <option value="12gb">12GB</option>
+              <option value="16gb">16GB+</option>
+            </select>
+          </div>
+
+          <!-- Câmera -->
+          <div class="filter-group">
+            <label class="filter-label">Câmera Principal</label>
+            <select id="cameraFilter" class="filter-select">
+              <option value="">Qualquer câmera</option>
+              <option value="48mp">48MP</option>
+              <option value="50mp">50MP</option>
+              <option value="64mp">64MP</option>
+              <option value="108mp">108MP+</option>
+            </select>
+          </div>
+
+          <!-- Botão Limpar -->
+          <button class="btn-clear-filters" id="clearFilters">Limpar Filtros</button>
+        </div>
+      </aside>
+
+      <!-- Seção de Produtos -->
+      <section class="products-section">
+        
+        <!-- Controles de Visualização -->
+        <div class="controls-bar">
+          <div class="sort-control">
+            <label for="sortFilter">Ordenar por:</label>
+            <select id="sortFilter" class="sort-select">
+              <option value="recent">Mais Recentes</option>
+              <option value="price-asc">Menor Preço</option>
+              <option value="price-desc">Maior Preço</option>
+              <option value="rating">Melhor Avaliação</option>
+            </select>
+          </div>
+          <div class="view-count">
+            <span id="productCount">0</span> produtos encontrados
+          </div>
+        </div>
+
+        <!-- Grid de Produtos -->
+        <div class="products-grid" id="productsGrid">
+          <!-- Produtos serão inseridos aqui via JavaScript -->
+        </div>
+
+        <!-- Empty State -->
+        <div class="empty-state" id="emptyState" style="display: none;">
+          <div class="empty-icon">🔍</div>
+          <h2>Nenhum Produto Encontrado</h2>
+          <p>Tente ajustar seus filtros para encontrar o que procura.</p>
+          <button class="btn-reset" id="resetFilters">Redefinir Filtros</button>
+        </div>
+      </section>
+    </div>
+
+  </main>
+
+  <!-- ═══════════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════════ -->
+  <footer class="main-footer">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo">🔧 TechBuild<span class="logo-accent">Store</span></div>
+          <p>A melhor experiência em tecnologia do Brasil.</p>
+        </div>
+        <div class="footer-links">
+          <h4>Links Rápidos</h4>
+          <a href="#">Início</a>
+          <a href="#">Produtos</a>
+          <a href="#">Ofertas</a>
+        </div>
+        <div class="footer-links">
+          <h4>Suporte</h4>
+          <a href="#">Central de Ajuda</a>
+          <a href="#">Privacidade</a>
+          <a href="#">Termos de Uso</a>
+        </div>
+        <div class="footer-social">
+          <h4>Redes Sociais</h4>
+          <div class="social-icons">
+            <a href="#">📱</a>
+            <a href="#">📸</a>
+            <a href="#">🐦</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 TechBuild Store. Todos os direitos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="smartphones.js"></script>
+</body>
+</html>

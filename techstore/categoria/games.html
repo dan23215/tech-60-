@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Games — TechBuild Store</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  
+  <!-- CSS -->
+  <link rel="stylesheet" href="categoria.css" />
+</head>
+<body class="light">
+
+  <!-- ─── TOAST ─── -->
+  <div class="toast" id="toast"></div>
+
+  <!-- ═══════════════════════════════════════════
+       HEADER
+  ═══════════════════════════════════════════ -->
+  <header id="siteHeader">
+    <div class="header-inner">
+      <!-- Logo -->
+      <a href="../home/index.html" class="logo" aria-label="TechBuild Store">
+        <div class="logo-icon">🔧</div>
+        TechBuild<span class="logo-accent">Store</span>
+      </a>
+
+      <!-- Barra de busca -->
+      <div class="search-wrap" role="search">
+        <span class="search-icon">🔍</span>
+        <input type="search" class="search-input" placeholder="Buscar games e consoles..." aria-label="Buscar" />
+      </div>
+
+      <!-- Ações -->
+      <nav class="nav-actions">
+        <a href="../favoritos/index (1).html" class="nav-btn" title="Favoritos">❤️</a>
+        <a href="../carrinho/carrinho.html" class="nav-btn" title="Carrinho">🛒</a>
+        <a href="../notificacao/index (1).html" class="nav-btn hide-mob" title="Notificações">🔔</a>
+        
+        <button class="nav-btn" id="themeBtn" title="Alternar tema">🌙</button>
+
+        <a href="../perfil/profile.html" class="nav-btn hide-mob" title="Perfil">👤</a>
+
+        <button class="hamburger" id="hamburger">
+          <span></span><span></span><span></span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════════════════
+       MAIN CONTENT
+  ═══════════════════════════════════════════ -->
+  <main class="main-content">
+    
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+      <div class="breadcrumb-inner">
+        <a href="../home/index.html">Início</a>
+        <span>/</span>
+        <span>🎮 Games</span>
+      </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="hero-inner">
+        <div class="hero-content">
+          <h1>🎮 Games & Consoles</h1>
+          <p>Mergulhe em mundos épicos com os melhores títulos e consoles do mercado.</p>
+        </div>
+        <div class="hero-icon">🎮</div>
+      </div>
+    </section>
+
+    <!-- Container Principal -->
+    <div class="category-container">
+      
+      <!-- Sidebar com Filtros -->
+      <aside class="sidebar-filters">
+        <div class="filter-section">
+          <h3 class="filter-title">Filtros</h3>
+          
+          <!-- Preço -->
+          <div class="filter-group">
+            <label class="filter-label">Faixa de Preço</label>
+            <select id="priceFilter" class="filter-select">
+              <option value="">Todos os preços</option>
+              <option value="0-300">Até R$ 300</option>
+              <option value="300-800">R$ 300 - R$ 800</option>
+              <option value="800-2000">R$ 800 - R$ 2.000</option>
+              <option value="2000">Acima de R$ 2.000</option>
+            </select>
+          </div>
+
+          <!-- Tipo de Produto -->
+          <div class="filter-group">
+            <label class="filter-label">Tipo de Produto</label>
+            <div class="filter-checkboxes">
+              <label class="checkbox-item">
+                <input type="checkbox" value="console" class="type-filter" />
+                <span>Console</span>
+              </label>
+              <label class="checkbox-item">
+                <input type="checkbox" value="jogo" class="type-filter" />
+                <span>Jogo</span>
+              </label>
+              <label class="checkbox-item">
+                <input type="checkbox" value="acessorio" class="type-filter" />
+                <span>Acessório</span>
+              </label>
+              <label class="checkbox-item">
+                <input type="checkbox" value="vr" class="type-filter" />
+                <span>VR/Realidade Virtual</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Plataforma -->
+          <div class="filter-group">
+            <label class="filter-label">Plataforma</label>
+            <div class="filter-checkboxes">
+              <label class="checkbox-item">
+                <input type="checkbox" value="ps5" class="platform-filter" />
+                <span>PlayStation 5</span>
+              </label>
+              <label class="checkbox-item">
+                <input type="checkbox" value="xbox" class="platform-filter" />
+                <span>Xbox Series X/S</span>
+              </label>
+              <label class="checkbox-item">
+                <input type="checkbox" value="switch" class="platform-filter" />
+                <span>Nintendo Switch</span>
+              </label>
+              <label class="checkbox-item">
+                <input type="checkbox" value="pc" class="platform-filter" />
+                <span>PC</span>
+              </label>
+              <label class="checkbox-item">
+                <input type="checkbox" value="multi" class="platform-filter" />
+                <span>Multiplataforma</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Gênero -->
+          <div class="filter-group">
+            <label class="filter-label">Gênero</label>
+            <select id="genreFilter" class="filter-select">
+              <option value="">Qualquer gênero</option>
+              <option value="acao">Ação</option>
+              <option value="rpg">RPG</option>
+              <option value="esportes">Esportes</option>
+              <option value="aventura">Aventura</option>
+              <option value="puzzle">Puzzle</option>
+            </select>
+          </div>
+
+          <!-- Classificação -->
+          <div class="filter-group">
+            <label class="filter-label">Classificação</label>
+            <select id="ratingFilter" class="filter-select">
+              <option value="">Qualquer classificação</option>
+              <option value="l">Livre (L)</option>
+              <option value="10">10 anos</option>
+              <option value="12">12 anos</option>
+              <option value="16">16 anos</option>
+              <option value="18">18 anos</option>
+            </select>
+          </div>
+
+          <!-- Botão Limpar -->
+          <button class="btn-clear-filters" id="clearFilters">Limpar Filtros</button>
+        </div>
+      </aside>
+
+      <!-- Seção de Produtos -->
+      <section class="products-section">
+        
+        <!-- Controles de Visualização -->
+        <div class="controls-bar">
+          <div class="sort-control">
+            <label for="sortFilter">Ordenar por:</label>
+            <select id="sortFilter" class="sort-select">
+              <option value="recent">Mais Recentes</option>
+              <option value="price-asc">Menor Preço</option>
+              <option value="price-desc">Maior Preço</option>
+              <option value="rating">Melhor Avaliação</option>
+            </select>
+          </div>
+          <div class="view-count">
+            <span id="productCount">0</span> produtos encontrados
+          </div>
+        </div>
+
+        <!-- Grid de Produtos -->
+        <div class="products-grid" id="productsGrid">
+          <!-- Produtos serão inseridos aqui via JavaScript -->
+        </div>
+
+        <!-- Empty State -->
+        <div class="empty-state" id="emptyState" style="display: none;">
+          <div class="empty-icon">🔍</div>
+          <h2>Nenhum Produto Encontrado</h2>
+          <p>Tente ajustar seus filtros para encontrar o que procura.</p>
+          <button class="btn-reset" id="resetFilters">Redefinir Filtros</button>
+        </div>
+      </section>
+    </div>
+
+  </main>
+
+  <!-- ═══════════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════════ -->
+  <footer class="main-footer">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo">🔧 TechBuild<span class="logo-accent">Store</span></div>
+          <p>A melhor experiência em tecnologia do Brasil.</p>
+        </div>
+        <div class="footer-links">
+          <h4>Links Rápidos</h4>
+          <a href="#">Início</a>
+          <a href="#">Produtos</a>
+          <a href="#">Ofertas</a>
+        </div>
+        <div class="footer-links">
+          <h4>Suporte</h4>
+          <a href="#">Central de Ajuda</a>
+          <a href="#">Privacidade</a>
+          <a href="#">Termos de Uso</a>
+        </div>
+        <div class="footer-social">
+          <h4>Redes Sociais</h4>
+          <div class="social-icons">
+            <a href="#">📱</a>
+            <a href="#">📸</a>
+            <a href="#">🐦</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 TechBuild Store. Todos os direitos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="games.js"></script>
+</body>
+</html>

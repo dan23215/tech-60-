@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TechBuild AI — Suporte Inteligente</title>
+  <meta name="description" content="Suporte com inteligência artificial da TechBuild Store." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="support.css" />
+</head>
+<body class="light">
+
+  <!-- ═══════════ TOAST ═══════════ -->
+  <div class="toast-wrap" id="toastWrap"></div>
+
+  <!-- ═══════════ SIDEBAR OVERLAY (mobile) ═══════════ -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- ═══════════════════════════════════════════════
+       SIDEBAR
+  ═══════════════════════════════════════════════ -->
+  <aside class="sidebar" id="sidebar">
+
+    <!-- Sidebar header -->
+    <div class="sidebar-top">
+      <a href="../home/index.html" class="sidebar-logo">
+        <span class="sidebar-logo-icon">🔧</span>
+        <span class="sidebar-logo-text">TechBuild<strong>AI</strong></span>
+      </a>
+      <button class="sidebar-close" id="sidebarClose" aria-label="Fechar menu">✕</button>
+    </div>
+
+    <!-- Novo chat -->
+    <button class="btn-new-chat" id="btnNewChat">
+      <span class="btn-new-chat-icon">✦</span>
+      Novo Atendimento
+    </button>
+
+    <!-- Navegação -->
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Atendimento</div>
+      <a href="#" class="nav-item active" data-topic="geral">
+        <span class="nav-icon">💬</span>
+        <span>Suporte Geral</span>
+      </a>
+      <a href="#" class="nav-item" data-topic="compras">
+        <span class="nav-icon">🛒</span>
+        <span>Ajuda com Compras</span>
+      </a>
+      <a href="#" class="nav-item" data-topic="pedidos">
+        <span class="nav-icon">📦</span>
+        <span>Meus Pedidos</span>
+      </a>
+      <a href="#" class="nav-item" data-topic="pagamentos">
+        <span class="nav-icon">💳</span>
+        <span>Pagamentos</span>
+      </a>
+      <a href="#" class="nav-item" data-topic="entregas">
+        <span class="nav-icon">🚚</span>
+        <span>Entregas</span>
+      </a>
+      <a href="#" class="nav-item" data-topic="tecnico">
+        <span class="nav-icon">🔧</span>
+        <span>Suporte Técnico</span>
+      </a>
+
+      <div class="nav-section-label" style="margin-top:20px">Produtos</div>
+      <a href="#" class="nav-item" data-topic="games">
+        <span class="nav-icon">🎮</span>
+        <span>Games</span>
+      </a>
+      <a href="#" class="nav-item" data-topic="pcs">
+        <span class="nav-icon">🖥️</span>
+        <span>PCs Gamer</span>
+      </a>
+      <a href="#" class="nav-item" data-topic="smartphones">
+        <span class="nav-icon">📱</span>
+        <span>Smartphones</span>
+      </a>
+      <a href="#" class="nav-item" data-topic="drones">
+        <span class="nav-icon">🚁</span>
+        <span>Drones</span>
+      </a>
+      <a href="#" class="nav-item" data-topic="audio">
+        <span class="nav-icon">🎧</span>
+        <span>Áudio</span>
+      </a>
+    </nav>
+
+    <!-- Sidebar footer -->
+    <div class="sidebar-footer">
+      <a href="#" class="nav-item" data-topic="config">
+        <span class="nav-icon">⚙️</span>
+        <span>Configurações</span>
+      </a>
+      <a href="../home/index.html" class="nav-item">
+        <span class="nav-icon">🏠</span>
+        <span>Voltar à Loja</span>
+      </a>
+    </div>
+
+  </aside>
+
+  <!-- ═══════════════════════════════════════════════
+       MAIN WRAPPER
+  ═══════════════════════════════════════════════ -->
+  <div class="main-wrap" id="mainWrap">
+
+    <!-- ═══════════ HEADER ═══════════ -->
+    <header class="chat-header">
+      <div class="chat-header-left">
+        <button class="hamburger" id="hamburger" aria-label="Abrir menu">
+          <span></span><span></span><span></span>
+        </button>
+        <div class="ai-identity">
+          <div class="ai-avatar-header">
+            <span>⚡</span>
+            <div class="ai-status-dot"></div>
+          </div>
+          <div>
+            <div class="ai-name">TechBuild AI</div>
+            <div class="ai-status-text" id="aiStatusText">Online • Respondendo em segundos</div>
+          </div>
+        </div>
+      </div>
+      <div class="chat-header-right">
+        <button class="header-btn hide-mob" id="clearChatBtn" title="Limpar conversa">🗑️</button>
+        <button class="header-btn" id="themeBtn" title="Alternar tema">🌙</button>
+        <a href="../home/index.html" class="header-btn hide-mob" title="Voltar à loja">🏠</a>
+      </div>
+    </header>
+
+    <!-- ═══════════ CHAT BODY ═══════════ -->
+    <div class="chat-body" id="chatBody">
+
+      <!-- Boas-vindas (exibida antes do primeiro chat) -->
+      <div class="welcome-screen" id="welcomeScreen">
+        <div class="welcome-glow"></div>
+        <div class="welcome-content">
+          <div class="welcome-avatar">
+            <span class="welcome-avatar-icon">⚡</span>
+            <div class="welcome-ring"></div>
+          </div>
+          <h1 class="welcome-title">Olá! Sou o <span>TechBuild AI</span></h1>
+          <p class="welcome-sub">Seu assistente premium de tecnologia. Posso recomendar produtos, resolver dúvidas, rastrear pedidos e muito mais.</p>
+
+          <!-- Cards de capacidade -->
+          <div class="welcome-cards">
+            <div class="welcome-card">
+              <span class="wc-icon">🎮</span>
+              <h3>Montar PCs</h3>
+              <p>Recomendo o build perfeito para seu orçamento</p>
+            </div>
+            <div class="welcome-card">
+              <span class="wc-icon">📦</span>
+              <h3>Rastrear Pedidos</h3>
+              <p>Consulte status e prazo de entrega</p>
+            </div>
+            <div class="welcome-card">
+              <span class="wc-icon">💡</span>
+              <h3>Tirar Dúvidas</h3>
+              <p>Specs, comparativos, compatibilidades</p>
+            </div>
+            <div class="welcome-card">
+              <span class="wc-icon">⚡</span>
+              <h3>Ofertas</h3>
+              <p>Promoções e descontos exclusivos</p>
+            </div>
+          </div>
+
+          <!-- Sugestões rápidas no welcome -->
+          <p class="welcome-hint">Comece com uma das perguntas abaixo ou escreva a sua:</p>
+        </div>
+      </div>
+
+      <!-- Container de mensagens -->
+      <div class="messages-container" id="messagesContainer"></div>
+
+    </div>
+
+    <!-- ═══════════ QUICK REPLIES ═══════════ -->
+    <div class="quick-replies-wrap" id="quickRepliesWrap">
+      <div class="quick-replies" id="quickReplies">
+        <button class="qr-btn" data-msg="Quero montar um PC gamer">🖥️ Montar PC Gamer</button>
+        <button class="qr-btn" data-msg="Quais são as melhores promoções agora?">🔥 Melhores Promoções</button>
+        <button class="qr-btn" data-msg="Preciso de ajuda com meu pagamento">💳 Ajuda com Pagamento</button>
+        <button class="qr-btn" data-msg="Quero rastrear meu pedido">📦 Rastrear Pedido</button>
+        <button class="qr-btn" data-msg="Quero ver produtos gamers">🎮 Produtos Gamers</button>
+        <button class="qr-btn" data-msg="Quero ver as ofertas relâmpago">⚡ Ofertas Relâmpago</button>
+        <button class="qr-btn" data-msg="Quero falar com um atendente humano">🧑‍💼 Falar com Atendente</button>
+        <button class="qr-btn" data-msg="Quais smartphones vocês têm?">📱 Ver Smartphones</button>
+      </div>
+    </div>
+
+    <!-- ═══════════ INPUT AREA ═══════════ -->
+    <div class="input-area">
+      <div class="input-box" id="inputBox">
+        <button class="input-btn" id="attachBtn" title="Anexar arquivo">📎</button>
+        <button class="input-btn" id="emojiBtn" title="Emojis">😊</button>
+        <textarea
+          id="msgInput"
+          class="msg-input"
+          placeholder="Pergunte sobre produtos, pedidos, suporte…"
+          rows="1"
+          aria-label="Digite sua mensagem"
+        ></textarea>
+        <button class="input-btn" id="micBtn" title="Microfone">🎤</button>
+        <button class="send-btn" id="sendBtn" aria-label="Enviar mensagem" disabled>
+          <span class="send-icon">➤</span>
+        </button>
+      </div>
+      <div class="input-footer">
+        <span>TechBuild AI pode cometer erros. Verifique informações importantes.</span>
+        <a href="../termos_privacidade/privacidade.html">Política de Privacidade</a>
+      </div>
+    </div>
+
+    <!-- ═══════════ FOOTER ═══════════ -->
+    <footer class="chat-footer hide-mob">
+      <div class="chat-footer-inner">
+        <span>© 2026 TechBuild Store</span>
+        <div class="footer-links">
+          <a href="../termos_privacidade/privacidade.html">Privacidade</a>
+          <a href="../termos_privacidade/termos.html">Termos</a>
+          <a href="#">Contato</a>
+          <a href="support.html">Central de Ajuda</a>
+        </div>
+        <div class="footer-social">
+          <span>📱</span><span>📸</span><span>🐦</span>
+        </div>
+      </div>
+    </footer>
+
+  </div><!-- /main-wrap -->
+
+  <script src="support.js"></script>
+</body>
+</html>

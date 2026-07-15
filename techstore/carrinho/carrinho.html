@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meu Carrinho — TechBuild Store</title>
+  <meta name="description" content="Confira os itens no seu carrinho e finalize sua compra na TechBuild Store." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* Estilos específicos para a página do carrinho */
+    .cart-section {
+      margin-top: var(--nav-h);
+      padding: 64px 0;
+      min-height: calc(100vh - var(--nav-h) - 400px);
+    }
+    .cart-container {
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      gap: 32px;
+      align-items: start;
+    }
+    .cart-list {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      overflow: hidden;
+    }
+    .cart-item {
+      display: grid;
+      grid-template-columns: 100px 1fr auto;
+      gap: 20px;
+      padding: 24px;
+      border-bottom: 1px solid var(--border);
+      align-items: center;
+      transition: opacity 0.3s, transform 0.3s;
+    }
+    .cart-item.removing {
+      opacity: 0;
+      transform: translateX(-20px);
+    }
+    .cart-item:last-child { border-bottom: none; }
+    .cart-item-img {
+      width: 100px;
+      height: 100px;
+      background: var(--bg2);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 48px;
+    }
+    .cart-item-info h3 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: var(--text);
+    }
+    .cart-item-info p {
+      font-size: 13px;
+      color: var(--text3);
+      margin-bottom: 12px;
+    }
+    .cart-item-qty {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--bg3);
+      padding: 6px;
+      border-radius: 12px;
+      width: fit-content;
+    }
+    .qty-btn {
+      width: 28px;
+      height: 28px;
+      background: var(--card);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      transition: background .2s, color .2s;
+      cursor: pointer;
+    }
+    .qty-btn:hover { background: var(--primary); color: #fff; }
+    .qty-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    
+    .cart-item-price {
+      text-align: right;
+    }
+    .item-price {
+      display: block;
+      font-family: 'Syne', sans-serif;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .remove-btn {
+      font-size: 12px;
+      color: #ef4444;
+      font-weight: 600;
+      margin-top: 8px;
+      display: block;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+    .remove-btn:hover { opacity: 0.7; }
+
+    /* Resumo */
+    .cart-summary {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 32px;
+      position: sticky;
+      top: calc(var(--nav-h) + 32px);
+    }
+    .summary-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 20px;
+      font-weight: 800;
+      margin-bottom: 24px;
+    }
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      font-size: 14px;
+      color: var(--text2);
+    }
+    .summary-row.total {
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+      margin-top: 16px;
+      color: var(--text);
+      font-weight: 800;
+      font-size: 18px;
+    }
+    .btn-checkout {
+      width: 100%;
+      padding: 16px;
+      background: var(--primary);
+      color: #fff;
+      border-radius: 16px;
+      font-weight: 700;
+      font-size: 15px;
+      margin-top: 24px;
+      transition: transform .2s, filter .2s;
+      display: block;
+      text-align: center;
+    }
+    .btn-checkout:hover { transform: translateY(-2px); filter: brightness(1.1); }
+    
+    .empty-cart {
+      text-align: center;
+      padding: 80px 24px;
+    }
+    .empty-icon { font-size: 80px; margin-bottom: 24px; display: block; }
+    .btn-continue {
+      display: inline-block;
+      margin-top: 24px;
+      padding: 12px 32px;
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 30px;
+      font-weight: 600;
+      transition: all .2s;
+    }
+    .btn-continue:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    @media (max-width: 992px) {
+      .cart-container { grid-template-columns: 1fr; }
+      .cart-summary { position: static; }
+    }
+    @media (max-width: 600px) {
+      .cart-item { grid-template-columns: 80px 1fr; }
+      .cart-item-price { grid-column: 1 / -1; text-align: left; display: flex; justify-content: space-between; align-items: center; border-top: 1px dashed var(--border); padding-top: 12px; }
+      .cart-item-img { width: 80px; height: 80px; font-size: 32px; }
+    }
+  </style>
+</head>
+<body class="light">
+
+  <!-- Overlays -->
+  <div class="toast" id="toast"></div>
+
+  <!-- HEADER -->
+  <header id="siteHeader">
+    <div class="header-inner">
+      <a href="../home/index.html" class="logo" aria-label="TechBuild Store">
+        <div class="logo-icon">🔧</div>
+        TechBuild<span class="logo-accent">Store</span>
+      </a>
+
+      <div class="search-wrap" role="search">
+        <span class="search-icon">🔍</span>
+        <input type="search" id="searchInput" class="search-input" placeholder="Buscar produtos..." autocomplete="off" />
+      </div>
+
+      <nav class="nav-actions">
+        <a href="carrinho.html" class="nav-btn" id="cartBtn" title="Carrinho">
+          🛒<span class="cart-count" id="cartCount">0</span>
+        </a>
+        <button class="nav-btn" id="themeBtn" title="Alternar tema">🌙</button>
+        <a href="../login/login.html" class="btn-login hide-mob" style="display: flex; align-items: center; justify-content: center;">Entrar</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="cart-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <h2 class="section-title">Meu <span>Carrinho</span></h2>
+          <a href="../home/index.html" class="section-link">← Continuar Comprando</a>
+        </div>
+
+        <div class="cart-container" id="cartContainer">
+          <!-- Lista de Itens -->
+          <div class="cart-list" id="cartList">
+            <!-- Os itens serão inseridos via JS -->
+          </div>
+
+          <!-- Resumo da Compra -->
+          <aside class="cart-summary" id="cartSummary" style="display: none;">
+            <h3 class="summary-title">Resumo do Pedido</h3>
+            <div class="summary-row">
+              <span>Subtotal</span>
+              <span id="subtotal">R$ 0,00</span>
+            </div>
+            <div class="summary-row">
+              <span>Frete</span>
+              <span id="shipping">Grátis</span>
+            </div>
+            <div class="summary-row">
+              <span>Descontos</span>
+              <span style="color: var(--accent);">- R$ 0,00</span>
+            </div>
+            <div class="summary-row total">
+              <span>Total</span>
+              <span id="total">R$ 0,00</span>
+            </div>
+            <!-- Botão de Finalizar Compra com HREF para Checkout -->
+            <a href="../pagamento/index.html" class="btn-checkout">Finalizar Compra</a>
+            <p style="font-size: 11px; color: var(--text3); text-align: center; margin-top: 16px;">
+              🔒 Pagamento 100% seguro e criptografado
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="siteFooter">
+    <div class="footer-inner">
+      <div class="footer-bottom">
+        <span class="footer-copy">© 2026 TechBuild Store. Todos os direitos reservados.</span>
+        <div class="payment-badges">
+          <span>VISA</span><span>MC</span><span>PIX</span><span>Boleto</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="scripts.js"></script>
+  <script>
+    /**
+     * Lógica do Carrinho Dinâmico
+     */
+    
+    // Dados dos produtos (em um sistema real viriam de uma API ou DB)
+    const PRODUCTS = {
+      "1": { name: 'RTX 4070 Ti 12GB GDDR6X', price: 3249.00, emoji: '🖥️' },
+      "2": { name: 'MacBook Air M3 13" Midnight', price: 8649.00, emoji: '💻' },
+      "3": { name: 'Samsung Galaxy S25 Ultra', price: 6079.00, emoji: '📱' },
+      "4": { name: 'Apple AirPods Pro 3ª Geração', price: 1379.00, emoji: '🎧' }
+    };
+
+    // Estado do carrinho (carrega do localStorage ou inicia mock se estiver vazio para teste)
+    let cartItems = [];
+    
+    function initCart() {
+      const savedCount = parseInt(localStorage.getItem('tb_cart') || '0', 10);
+      
+      if (savedCount > 0) {
+        // Mockando itens baseados no contador para demonstração
+        // Em um sistema real, você salvaria um JSON no localStorage com os IDs e Qtds
+        cartItems = [
+          { id: "1", qty: 1 },
+          { id: "3", qty: 1 }
+        ];
+        // Ajusta a quantidade do primeiro item se o contador for maior que o mock inicial
+        if (savedCount > 2) cartItems[0].qty = savedCount - 1;
+      }
+      
+      renderCart();
+    }
+
+    function renderCart() {
+      const cartList = document.getElementById('cartList');
+      const cartSummary = document.getElementById('cartSummary');
+      
+      if (cartItems.length === 0) {
+        cartSummary.style.display = 'none';
+        cartList.innerHTML = `
+          <div class="empty-cart">
+            <span class="empty-icon">🛒</span>
+            <h3>Seu carrinho está vazio</h3>
+            <p>Que tal explorar nossas ofertas e encontrar algo incrível?</p>
+            <a href="../home/index.html" class="btn-continue">Ver Produtos</a>
+          </div>
+        `;
+        updateGlobalBadge(0);
+        return;
+      }
+
+      cartSummary.style.display = 'block';
+      cartList.innerHTML = '';
+
+      let subtotal = 0;
+      let totalQty = 0;
+
+      cartItems.forEach((item, index) => {
+        const product = PRODUCTS[item.id] || { name: 'Produto Indisponível', price: 0, emoji: '❓' };
+        const itemTotal = product.price * item.qty;
+        subtotal += itemTotal;
+        totalQty += item.qty;
+
+        const itemEl = document.createElement('div');
+        itemEl.className = 'cart-item';
+        itemEl.innerHTML = `
+          <div class="cart-item-img">${product.emoji}</div>
+          <div class="cart-item-info">
+            <h3>${product.name}</h3>
+            <p>Vendido e entregue por TechBuild</p>
+            <div class="cart-item-qty">
+              <button class="qty-btn" onclick="updateQty(${index}, -1)" ${item.qty <= 1 ? 'disabled' : ''}>-</button>
+              <span>${item.qty}</span>
+              <button class="qty-btn" onclick="updateQty(${index}, 1)">+</button>
+            </div>
+          </div>
+          <div class="cart-item-price">
+            <span class="item-price">R$ ${itemTotal.toLocaleString('pt-BR', {minimumFractionDigits: 2})}</span>
+            <span class="remove-btn" onclick="removeItem(${index})">Remover</span>
+          </div>
+        `;
+        cartList.appendChild(itemEl);
+      });
+
+      // Atualiza Totais
+      document.getElementById('subtotal').textContent = `R$ ${subtotal.toLocaleString('pt-BR', {minimumFractionDigits: 2})}`;
+      document.getElementById('total').textContent = `R$ ${subtotal.toLocaleString('pt-BR', {minimumFractionDigits: 2})}`;
+      
+      updateGlobalBadge(totalQty);
+    }
+
+    function updateQty(index, delta) {
+      cartItems[index].qty += delta;
+      if (cartItems[index].qty < 1) cartItems[index].qty = 1;
+      renderCart();
+    }
+
+    function removeItem(index) {
+      const items = document.querySelectorAll('.cart-item');
+      items[index].classList.add('removing');
+      
+      setTimeout(() => {
+        cartItems.splice(index, 1);
+        renderCart();
+      }, 300);
+    }
+
+    function updateGlobalBadge(count) {
+      localStorage.setItem('tb_cart', count);
+      const badge = document.getElementById('cartCount');
+      if (badge) {
+        badge.textContent = count;
+        badge.style.display = count > 0 ? 'flex' : 'none';
+      }
+    }
+
+    // Inicia tudo
+    initCart();
+  </script>
+</body>
+</html>

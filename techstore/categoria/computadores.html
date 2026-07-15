@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Computadores — TechBuild Store</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  
+  <!-- CSS -->
+  <link rel="stylesheet" href="categoria.css" />
+</head>
+<body class="light">
+
+  <!-- ─── TOAST ─── -->
+  <div class="toast" id="toast"></div>
+
+  <!-- ═══════════════════════════════════════════
+       HEADER
+  ═══════════════════════════════════════════ -->
+  <header id="siteHeader">
+    <div class="header-inner">
+      <!-- Logo -->
+      <a href="../home/index.html" class="logo" aria-label="TechBuild Store">
+        <div class="logo-icon">🔧</div>
+        TechBuild<span class="logo-accent">Store</span>
+      </a>
+
+      <!-- Barra de busca -->
+      <div class="search-wrap" role="search">
+        <span class="search-icon">🔍</span>
+        <input type="search" class="search-input" placeholder="Buscar computadores..." aria-label="Buscar" />
+      </div>
+
+      <!-- Ações -->
+      <nav class="nav-actions">
+        <a href="../favoritos/index (1).html" class="nav-btn" title="Favoritos">❤️</a>
+        <a href="../carrinho/carrinho.html" class="nav-btn" title="Carrinho">🛒</a>
+        <a href="../notificacao/index (1).html" class="nav-btn hide-mob" title="Notificações">🔔</a>
+        
+        <button class="nav-btn" id="themeBtn" title="Alternar tema">🌙</button>
+
+        <a href="../perfil/profile.html" class="nav-btn hide-mob" title="Perfil">👤</a>
+
+        <button class="hamburger" id="hamburger">
+          <span></span><span></span><span></span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════════════════
+       MAIN CONTENT
+  ═══════════════════════════════════════════ -->
+  <main class="main-content">
+    
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+      <div class="breadcrumb-inner">
+        <a href="../home/index.html">Início</a>
+        <span>/</span>
+        <span>💻 Computadores</span>
+      </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="hero-inner">
+        <div class="hero-content">
+          <h1>💻 Computadores</h1>
+          <p>Máquinas poderosas para trabalho, criação e diversão.</p>
+        </div>
+        <div class="hero-icon">💻</div>
+      </div>
+    </section>
+
+    <!-- Container Principal -->
+    <div class="category-container">
+      
+      <!-- Sidebar com Filtros -->
+      <aside class="sidebar-filters">
+        <div class="filter-section">
+          <h3 class="filter-title">Filtros</h3>
+          
+          <!-- Preço -->
+          <div class="filter-group">
+            <label class="filter-label">Faixa de Preço</label>
+            <select id="priceFilter" class="filter-select">
+              <option value="">Todos os preços</option>
+              <option value="0-3000">Até R$ 3.000</option>
+              <option value="3000-7000">R$ 3.000 - R$ 7.000</option>
+              <option value="7000-12000">R$ 7.000 - R$ 12.000</option>
+              <option value="12000">Acima de R$ 12.000</option>
+            </select>
+          </div>
+
+          <!-- Tipo -->
+          <div class="filter-group">
+            <label class="filter-label">Tipo de Computador</label>
+            <div class="filter-checkboxes">
+              <label class="checkbox-item">
+                <input type="checkbox" value="notebook" class="type-filter" />
+                <span>Notebook</span>
+              </label>
+              <label class="checkbox-item">
+                <input type="checkbox" value="desktop" class="type-filter" />
+                <span>Desktop</span>
+              </label>
+              <label class="checkbox-item">
+                <input type="checkbox" value="componente" class="type-filter" />
+                <span>Componente</span>
+              </label>
+              <label class="checkbox-item">
+                <input type="checkbox" value="monitor" class="type-filter" />
+                <span>Monitor</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Marca -->
+          <div class="filter-group">
+            <label class="filter-label">Marca</label>
+            <div class="filter-checkboxes">
+              <label class="checkbox-item">
+                <input type="checkbox" value="apple" class="brand-filter" />
+                <span>Apple</span>
+              </label>
+              <label class="checkbox-item">
+                <input type="checkbox" value="dell" class="brand-filter" />
+                <span>Dell</span>
+              </label>
+              <label class="checkbox-item">
+                <input type="checkbox" value="lenovo" class="brand-filter" />
+                <span>Lenovo</span>
+              </label>
+              <label class="checkbox-item">
+                <input type="checkbox" value="asus" class="brand-filter" />
+                <span>ASUS</span>
+              </label>
+              <label class="checkbox-item">
+                <input type="checkbox" value="nvidia" class="brand-filter" />
+                <span>NVIDIA</span>
+              </label>
+              <label class="checkbox-item">
+                <input type="checkbox" value="intel" class="brand-filter" />
+                <span>Intel</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Processador -->
+          <div class="filter-group">
+            <label class="filter-label">Processador</label>
+            <select id="processorFilter" class="filter-select">
+              <option value="">Qualquer processador</option>
+              <option value="i9">Intel Core i9</option>
+              <option value="i7">Intel Core i7</option>
+              <option value="i5">Intel Core i5</option>
+              <option value="m3">Apple M3</option>
+              <option value="ryzen9">AMD Ryzen 9</option>
+            </select>
+          </div>
+
+          <!-- RAM -->
+          <div class="filter-group">
+            <label class="filter-label">Memória RAM</label>
+            <select id="ramFilter" class="filter-select">
+              <option value="">Qualquer RAM</option>
+              <option value="8gb">8GB</option>
+              <option value="16gb">16GB</option>
+              <option value="32gb">32GB</option>
+              <option value="64gb">64GB+</option>
+            </select>
+          </div>
+
+          <!-- Botão Limpar -->
+          <button class="btn-clear-filters" id="clearFilters">Limpar Filtros</button>
+        </div>
+      </aside>
+
+      <!-- Seção de Produtos -->
+      <section class="products-section">
+        
+        <!-- Controles de Visualização -->
+        <div class="controls-bar">
+          <div class="sort-control">
+            <label for="sortFilter">Ordenar por:</label>
+            <select id="sortFilter" class="sort-select">
+              <option value="recent">Mais Recentes</option>
+              <option value="price-asc">Menor Preço</option>
+              <option value="price-desc">Maior Preço</option>
+              <option value="rating">Melhor Avaliação</option>
+            </select>
+          </div>
+          <div class="view-count">
+            <span id="productCount">0</span> produtos encontrados
+          </div>
+        </div>
+
+        <!-- Grid de Produtos -->
+        <div class="products-grid" id="productsGrid">
+          <!-- Produtos serão inseridos aqui via JavaScript -->
+        </div>
+
+        <!-- Empty State -->
+        <div class="empty-state" id="emptyState" style="display: none;">
+          <div class="empty-icon">🔍</div>
+          <h2>Nenhum Produto Encontrado</h2>
+          <p>Tente ajustar seus filtros para encontrar o que procura.</p>
+          <button class="btn-reset" id="resetFilters">Redefinir Filtros</button>
+        </div>
+      </section>
+    </div>
+
+  </main>
+
+  <!-- ═══════════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════════ -->
+  <footer class="main-footer">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo">🔧 TechBuild<span class="logo-accent">Store</span></div>
+          <p>A melhor experiência em tecnologia do Brasil.</p>
+        </div>
+        <div class="footer-links">
+          <h4>Links Rápidos</h4>
+          <a href="#">Início</a>
+          <a href="#">Produtos</a>
+          <a href="#">Ofertas</a>
+        </div>
+        <div class="footer-links">
+          <h4>Suporte</h4>
+          <a href="#">Central de Ajuda</a>
+          <a href="#">Privacidade</a>
+          <a href="#">Termos de Uso</a>
+        </div>
+        <div class="footer-social">
+          <h4>Redes Sociais</h4>
+          <div class="social-icons">
+            <a href="#">📱</a>
+            <a href="#">📸</a>
+            <a href="#">🐦</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 TechBuild Store. Todos os direitos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="computadores.js"></script>
+</body>
+</html>

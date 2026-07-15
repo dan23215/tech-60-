@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pagamento — TechBuild Store</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- CSS Global (Sobe um nível para achar assets) -->
+  <link rel="stylesheet" href="../home/styles.css" />
+  <!-- CSS Específico do Pagamento (Local na pasta pagamento) -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="light">
+
+  <header id="siteHeader">
+    <div class="header-inner">
+      <a href="../home/index.html" class="logo">
+        <div class="logo-icon">🔧</div>
+        TechBuild<span>Store</span>
+      </a>
+      <div style="margin-left: auto; font-weight: 600; font-size: 14px; color: var(--text3);">
+        Ambiente 100% Seguro 🔒
+      </div>
+    </div>
+  </header>
+
+  <main class="checkout-section">
+    <div class="section-inner">
+      <div class="checkout-grid">
+        
+        <div class="checkout-main">
+          <!-- Passo 1: Entrega -->
+          <div class="checkout-card">
+            <h2 class="card-title"><span>1</span> Dados Pessoais e Entrega</h2>
+            <div class="form-grid">
+              <!-- Dados Pessoais -->
+              <div class="form-group">
+                <label>Nome</label>
+                <input type="text" id="nome" placeholder="Seu nome">
+              </div>
+              <div class="form-group">
+                <label>Sobrenome</label>
+                <input type="text" id="sobrenome" placeholder="Seu sobrenome">
+              </div>
+              <div class="form-group">
+                <label>CPF</label>
+                <input type="text" id="cpf" placeholder="000.000.000-00">
+              </div>
+              <div class="form-group">
+                <label>E-mail</label>
+                <input type="email" id="email" placeholder="seu@email.com">
+              </div>
+              <div class="form-group">
+                <label>Telefone / WhatsApp</label>
+                <input type="tel" id="telefone" placeholder="(00) 00000-0000">
+              </div>
+              
+              <div style="grid-column: 1 / -1; height: 1px; background: var(--border); margin: 10px 0;"></div>
+
+              <!-- Endereço -->
+              <div class="form-group">
+                <label>CEP</label>
+                <input type="text" id="cep" placeholder="00000-000" maxlength="9">
+              </div>
+              <div class="form-group">
+                <label>Estado (UF)</label>
+                <input type="text" id="uf" placeholder="Ex: SP" maxlength="2">
+              </div>
+              <div class="form-group full">
+                <label>Endereço</label>
+                <input type="text" id="rua" placeholder="Rua, Avenida...">
+              </div>
+              <div class="form-group">
+                <label>Número</label>
+                <input type="text" id="numero" placeholder="Ex: 123">
+              </div>
+              <div class="form-group">
+                <label>Complemento</label>
+                <input type="text" id="complemento" placeholder="Apto, Bloco, etc.">
+              </div>
+              <div class="form-group">
+                <label>Bairro</label>
+                <input type="text" id="bairro" placeholder="Seu bairro">
+              </div>
+              <div class="form-group">
+                <label>Cidade</label>
+                <input type="text" id="cidade" placeholder="Sua cidade">
+              </div>
+            </div>
+          </div>
+
+          <!-- Passo 2: Pagamento -->
+          <div class="checkout-card">
+            <h2 class="card-title"><span>2</span> Forma de Pagamento</h2>
+            <div class="payment-options">
+              <div class="pay-opt active" onclick="setPayment('card')">
+                <i>💳</i><span>Cartão</span>
+              </div>
+              <div class="pay-opt" onclick="setPayment('pix')">
+                <i>💎</i><span>Pix</span>
+              </div>
+              <div class="pay-opt" onclick="setPayment('boleto')">
+                <i>📄</i><span>Boleto</span>
+              </div>
+            </div>
+
+            <!-- Campos do Cartão -->
+            <div id="cardFields" class="form-grid">
+              <div class="form-group full">
+                <label>Número do Cartão</label>
+                <input type="text" placeholder="0000 0000 0000 0000">
+              </div>
+              <div class="form-group full">
+                <label>Nome no Cartão</label>
+                <input type="text" placeholder="Como escrito no cartão">
+              </div>
+              <div class="form-group">
+                <label>Validade</label>
+                <input type="text" placeholder="MM/AA">
+              </div>
+              <div class="form-group">
+                <label>CVV</label>
+                <input type="text" placeholder="123">
+              </div>
+            </div>
+
+            <!-- Info Pix -->
+            <div id="pixFields" style="display: none; text-align: center; padding: 20px; background: var(--bg2); border-radius: 16px;">
+              <p style="font-size: 14px; color: var(--text2);">O código Pix será gerado após finalizar o pedido. Aprovação instantânea!</p>
+            </div>
+            
+            <!-- Info Boleto -->
+            <div id="boletoFields" style="display: none; text-align: center; padding: 20px; background: var(--bg2); border-radius: 16px;">
+              <p style="font-size: 14px; color: var(--text2);">O boleto será gerado após finalizar o pedido. Prazo de compensação: até 3 dias úteis.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lateral: Resumo -->
+        <aside class="order-summary">
+          <div class="checkout-card">
+            <h2 class="summary-title">Resumo do Pedido</h2>
+            <div id="orderItems">
+              <!-- Pode ser expandido para listar os nomes dos produtos -->
+            </div>
+            <div class="summary-total">
+              <span>Total</span>
+              <span id="finalTotal">R$ 0,00</span>
+            </div>
+            <button class="btn-finish" id="btnFinish" onclick="finishOrder()">Finalizar Pedido</button>
+            <a href="../carrinho/carrinho.html" style="display: block; text-align: center; margin-top: 16px; font-size: 13px; color: var(--text3);">Voltar ao Carrinho</a>
+          </div>
+        </aside>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Modal Sucesso -->
+  <div class="modal-overlay" id="successModal">
+    <div class="success-modal">
+      <span class="success-icon">🎉</span>
+      <h2 style="font-family: 'Syne'; margin-bottom: 12px;">Pedido Realizado!</h2>
+      <p style="color: var(--text2); margin-bottom: 32px;">Obrigado por comprar na TechBuild Store. Você receberá os detalhes no seu e-mail.</p>
+      <a href="../home/index.html" class="btn-finish" style="display: block; text-decoration: none; text-align: center;">Voltar ao Início</a>
+    </div>
+  </div>
+
+  <!-- Scripts Globais e Locais -->
+  <script src="scripts.js"></script>
+</body>
+</html>

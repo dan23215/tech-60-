@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Áudio — TechBuild Store</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  
+  <!-- CSS -->
+  <link rel="stylesheet" href="categoria.css" />
+</head>
+<body class="light">
+
+  <!-- ─── TOAST ─── -->
+  <div class="toast" id="toast"></div>
+
+  <!-- ═══════════════════════════════════════════
+       HEADER
+  ═══════════════════════════════════════════ -->
+  <header id="siteHeader">
+    <div class="header-inner">
+      <!-- Logo -->
+      <a href="../home/index.html" class="logo" aria-label="TechBuild Store">
+        <div class="logo-icon">🔧</div>
+        TechBuild<span class="logo-accent">Store</span>
+      </a>
+
+      <!-- Barra de busca -->
+      <div class="search-wrap" role="search">
+        <span class="search-icon">🔍</span>
+        <input type="search" class="search-input" placeholder="Buscar produtos de áudio..." aria-label="Buscar" />
+      </div>
+
+      <!-- Ações -->
+      <nav class="nav-actions">
+        <a href="../favoritos/index (1).html" class="nav-btn" title="Favoritos">❤️</a>
+        <a href="../carrinho/carrinho.html" class="nav-btn" title="Carrinho">🛒</a>
+        <a href="../notificacao/index (1).html" class="nav-btn hide-mob" title="Notificações">🔔</a>
+        
+        <button class="nav-btn" id="themeBtn" title="Alternar tema">🌙</button>
+
+        <a href="../perfil/profile.html" class="nav-btn hide-mob" title="Perfil">👤</a>
+
+        <button class="hamburger" id="hamburger">
+          <span></span><span></span><span></span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════════════════
+       MAIN CONTENT
+  ═══════════════════════════════════════════ -->
+  <main class="main-content">
+    
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+      <div class="breadcrumb-inner">
+        <a href="../home/index.html">Início</a>
+        <span>/</span>
+        <span>🎧 Áudio</span>
+      </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="hero-inner">
+        <div class="hero-content">
+          <h1>🎧 Áudio Premium</h1>
+          <p>Mergulhe em um mundo de som cristalino e imersivo.</p>
+        </div>
+        <div class="hero-icon">🎧</div>
+      </div>
+    </section>
+
+    <!-- Container Principal -->
+    <div class="category-container">
+      
+      <!-- Sidebar com Filtros -->
+      <aside class="sidebar-filters">
+        <div class="filter-section">
+          <h3 class="filter-title">Filtros</h3>
+          
+          <!-- Preço -->
+          <div class="filter-group">
+            <label class="filter-label">Faixa de Preço</label>
+            <select id="priceFilter" class="filter-select">
+              <option value="">Todos os preços</option>
+              <option value="0-500">Até R$ 500</option>
+              <option value="500-1500">R$ 500 - R$ 1.500</option>
+              <option value="1500-3500">R$ 1.500 - R$ 3.500</option>
+              <option value="3500">Acima de R$ 3.500</option>
+            </select>
+          </div>
+
+          <!-- Tipo de Produto -->
+          <div class="filter-group">
+            <label class="filter-label">Tipo de Produto</label>
+            <div class="filter-checkboxes">
+              <label class="checkbox-item">
+                <input type="checkbox" value="headphone" class="type-filter" />
+                <span>Headphone</span>
+              </label>
+              <label class="checkbox-item">
+                <input type="checkbox" value="fone" class="type-filter" />
+                <span>Fone/Earbuds</span>
+              </label>
+              <label class="checkbox-item">
+                <input type="checkbox" value="caixa" class="type-filter" />
+                <span>Caixa de Som</span>
+              </label>
+              <label class="checkbox-item">
+                <input type="checkbox" value="soundbar" class="type-filter" />
+                <span>Soundbar</span>
+              </label>
+              <label class="checkbox-item">
+                <input type="checkbox" value="microfone" class="type-filter" />
+                <span>Microfone</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Marca -->
+          <div class="filter-group">
+            <label class="filter-label">Marca</label>
+            <div class="filter-checkboxes">
+              <label class="checkbox-item">
+                <input type="checkbox" value="sony" class="brand-filter" />
+                <span>Sony</span>
+              </label>
+              <label class="checkbox-item">
+                <input type="checkbox" value="bose" class="brand-filter" />
+                <span>Bose</span>
+              </label>
+              <label class="checkbox-item">
+                <input type="checkbox" value="jbl" class="brand-filter" />
+                <span>JBL</span>
+              </label>
+              <label class="checkbox-item">
+                <input type="checkbox" value="apple" class="brand-filter" />
+                <span>Apple AirPods</span>
+              </label>
+              <label class="checkbox-item">
+                <input type="checkbox" value="marshall" class="brand-filter" />
+                <span>Marshall</span>
+              </label>
+              <label class="checkbox-item">
+                <input type="checkbox" value="sennheiser" class="brand-filter" />
+                <span>Sennheiser</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Cancelamento de Ruído -->
+          <div class="filter-group">
+            <label class="filter-label">Cancelamento de Ruído</label>
+            <div class="filter-checkboxes">
+              <label class="checkbox-item">
+                <input type="checkbox" value="anc" class="feature-filter" />
+                <span>ANC Ativo</span>
+              </label>
+              <label class="checkbox-item">
+                <input type="checkbox" value="passivo" class="feature-filter" />
+                <span>Isolamento Passivo</span>
+              </label>
+              <label class="checkbox-item">
+                <input type="checkbox" value="transparencia" class="feature-filter" />
+                <span>Modo Transparência</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Conectividade -->
+          <div class="filter-group">
+            <label class="filter-label">Conectividade</label>
+            <select id="connectivityFilter" class="filter-select">
+              <option value="">Qualquer conectividade</option>
+              <option value="bluetooth">Bluetooth</option>
+              <option value="wifi">Wi-Fi</option>
+              <option value="3.5mm">P2/3.5mm</option>
+              <option value="usb-c">USB-C</option>
+            </select>
+          </div>
+
+          <!-- Bateria -->
+          <div class="filter-group">
+            <label class="filter-label">Autonomia</label>
+            <select id="batteryFilter" class="filter-select">
+              <option value="">Qualquer autonomia</option>
+              <option value="10h">Até 10 horas</option>
+              <option value="20h">10-20 horas</option>
+              <option value="30h">20-30 horas</option>
+              <option value="40h">40+ horas</option>
+            </select>
+          </div>
+
+          <!-- Botão Limpar -->
+          <button class="btn-clear-filters" id="clearFilters">Limpar Filtros</button>
+        </div>
+      </aside>
+
+      <!-- Seção de Produtos -->
+      <section class="products-section">
+        
+        <!-- Controles de Visualização -->
+        <div class="controls-bar">
+          <div class="sort-control">
+            <label for="sortFilter">Ordenar por:</label>
+            <select id="sortFilter" class="sort-select">
+              <option value="recent">Mais Recentes</option>
+              <option value="price-asc">Menor Preço</option>
+              <option value="price-desc">Maior Preço</option>
+              <option value="rating">Melhor Avaliação</option>
+            </select>
+          </div>
+          <div class="view-count">
+            <span id="productCount">0</span> produtos encontrados
+          </div>
+        </div>
+
+        <!-- Grid de Produtos -->
+        <div class="products-grid" id="productsGrid">
+          <!-- Produtos serão inseridos aqui via JavaScript -->
+        </div>
+
+        <!-- Empty State -->
+        <div class="empty-state" id="emptyState" style="display: none;">
+          <div class="empty-icon">🔍</div>
+          <h2>Nenhum Produto Encontrado</h2>
+          <p>Tente ajustar seus filtros para encontrar o que procura.</p>
+          <button class="btn-reset" id="resetFilters">Redefinir Filtros</button>
+        </div>
+      </section>
+    </div>
+
+  </main>
+
+  <!-- ═══════════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════════ -->
+  <footer class="main-footer">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo">🔧 TechBuild<span class="logo-accent">Store</span></div>
+          <p>A melhor experiência em tecnologia do Brasil.</p>
+        </div>
+        <div class="footer-links">
+          <h4>Links Rápidos</h4>
+          <a href="#">Início</a>
+          <a href="#">Produtos</a>
+          <a href="#">Ofertas</a>
+        </div>
+        <div class="footer-links">
+          <h4>Suporte</h4>
+          <a href="#">Central de Ajuda</a>
+          <a href="#">Privacidade</a>
+          <a href="#">Termos de Uso</a>
+        </div>
+        <div class="footer-social">
+          <h4>Redes Sociais</h4>
+          <div class="social-icons">
+            <a href="#">📱</a>
+            <a href="#">📸</a>
+            <a href="#">🐦</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 TechBuild Store. Todos os direitos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="audio.js"></script>
+</body>
+</html>

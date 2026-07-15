@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meu Perfil — TechBuild Store</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  
+  <!-- CSS -->
+  <link rel="stylesheet" href="profile.css" />
+</head>
+<body class="light">
+
+  <!-- ─── OVERLAYS ─── -->
+  <div class="toast" id="toast"></div>
+
+  <!-- ═══════════════════════════════════════════
+       HEADER
+  ═══════════════════════════════════════════ -->
+  <header id="siteHeader">
+    <div class="header-inner">
+      <!-- Logo -->
+      <a href="../home/index.html" class="logo" aria-label="TechBuild Store">
+        <div class="logo-icon">🔧</div>
+        TechBuild<span class="logo-accent">Store</span>
+      </a>
+
+      <!-- Barra de busca -->
+      <div class="search-wrap" role="search">
+        <span class="search-icon">🔍</span>
+        <input type="search" class="search-input" placeholder="Buscar no seu perfil..." aria-label="Buscar" />
+      </div>
+
+      <!-- Ações -->
+      <nav class="nav-actions">
+        <a href="../favoritos/index (1).html" class="nav-btn hide-mob" title="Favoritos">❤️</a>
+        <a href="../carrinho/carrinho.html" class="nav-btn" title="Carrinho">🛒</a>
+        <a href="../notificacao/index (1).html" class="nav-btn hide-mob" title="Notificações">🔔<span class="nav-badge"></span></a>
+        
+        <div class="user-profile-trigger">
+          <img id="headerAvatar" src="https://i.pravatar.cc/150?u=default" alt="Avatar" class="header-avatar" />
+        </div>
+
+        <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════════════════
+       LAYOUT CONTAINER
+  ═══════════════════════════════════════════ -->
+  <div class="profile-container">
+    
+    <!-- ── SIDEBAR ── -->
+    <aside class="sidebar" id="sidebar">
+      <nav class="sidebar-nav">
+        <a href="#minha-conta" class="sidebar-link active"><span>👤</span> Minha Conta</a>
+        <a href="#meus-pedidos" class="sidebar-link"><span>📦</span> Meus Pedidos</a>
+        <a href="../favoritos/index (1).html" class="sidebar-link"><span>❤️</span> Favoritos</a>
+        <a href="../carrinho/carrinho.html" class="sidebar-link"><span>🛒</span> Carrinho</a>
+        <a href="#pagamentos" class="sidebar-link"><span>💳</span> Pagamentos</a>
+        <a href="#enderecos" class="sidebar-link"><span>📍</span> Endereços</a>
+        <a href="#notificacoes" class="sidebar-link"><span>🔔</span> Notificações</a>
+        <div class="sidebar-divider"></div>
+        <a href="#aparencia" class="sidebar-link"><span>🌙</span> Aparência</a>
+        <a href="#idioma" class="sidebar-link"><span>🌍</span> Idioma</a>
+        <a href="#vendedor" class="sidebar-link seller-link"><span>🏪</span> Quero ser vendedor</a>
+        <a href="#configuracoes" class="sidebar-link"><span>⚙️</span> Configurações</a>
+        <a href="#" class="sidebar-link logout"><span>🚪</span> Sair</a>
+      </nav>
+    </aside>
+
+    <!-- ── MAIN CONTENT ── -->
+    <main class="main-content">
+      
+      <!-- Seção: Minha Conta -->
+      <section id="minha-conta" class="content-section active">
+        <div class="section-header-main">
+          <h1>Meu Perfil</h1>
+          <p>Gerencie suas informações e acompanhe sua atividade.</p>
+        </div>
+
+        <!-- User Card -->
+        <div class="user-main-card fade-in" id="userMainCard">
+          <div class="user-card-info">
+            <div class="user-avatar-wrapper">
+              <img id="userAvatarMain" src="#" alt="User Photo" />
+              <button class="edit-avatar-btn" id="editAvatarBtn">📷</button>
+            </div>
+            <div class="user-details">
+              <h2 id="userNameMain"></h2>
+              <p id="userEmailMain"></p>
+              <span class="badge-premium">Membro Premium</span>
+            </div>
+          </div>
+          <div class="user-card-stats">
+            <div class="mini-stat">
+              <strong id="orderCount">0</strong>
+              <span>Pedidos</span>
+            </div>
+            <div class="mini-stat">
+              <strong id="favCount">0</strong>
+              <span>Favoritos</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Estatísticas Grid -->
+        <div class="stats-grid">
+          <div class="stat-card fade-in">
+            <div class="stat-icon">📦</div>
+            <div class="stat-info">
+              <h3 class="counter" data-target="24">0</h3>
+              <p>Total de Pedidos</p>
+            </div>
+          </div>
+          <div class="stat-card fade-in">
+            <div class="stat-icon">❤️</div>
+            <div class="stat-info">
+              <h3 class="counter" data-target="12">0</h3>
+              <p>Produtos Favoritos</p>
+            </div>
+          </div>
+          <div class="stat-card fade-in">
+            <div class="stat-icon">🎟️</div>
+            <div class="stat-info">
+              <h3 class="counter" data-target="5">0</h3>
+              <p>Cupons Disponíveis</p>
+            </div>
+          </div>
+          <div class="stat-card fade-in">
+            <div class="stat-icon">🛒</div>
+            <div class="stat-info">
+              <h3 class="counter" data-target="3">0</h3>
+              <p>No Carrinho</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pedidos Recentes -->
+        <div class="recent-orders-section fade-in">
+          <div class="section-title-wrap">
+            <h3>Pedidos Recentes</h3>
+            <a href="#meus-pedidos">Ver todos</a>
+          </div>
+          <div class="table-responsive">
+            <table class="modern-table">
+              <thead>
+                <tr>
+                  <th>Produto</th>
+                  <th>Data</th>
+                  <th>Valor</th>
+                  <th>Status</th>
+                  <th>Ação</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    <div class="table-prod">
+                      <span class="prod-emoji">🖥️</span>
+                      <span>RTX 4070 Ti</span>
+                    </div>
+                  </td>
+                  <td>12 Mai 2026</td>
+                  <td>R$ 3.249,00</td>
+                  <td><span class="status-badge delivered">Entregue</span></td>
+                  <td><button class="btn-track">Rastrear</button></td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="table-prod">
+                      <span class="prod-emoji">🎧</span>
+                      <span>AirPods Pro</span>
+                    </div>
+                  </td>
+                  <td>28 Mai 2026</td>
+                  <td>R$ 1.379,00</td>
+                  <td><span class="status-badge shipping">Enviado</span></td>
+                  <td><button class="btn-track">Rastrear</button></td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="table-prod">
+                      <span class="prod-emoji">📱</span>
+                      <span>iPhone 16 Pro</span>
+                    </div>
+                  </td>
+                  <td>30 Mai 2026</td>
+                  <td>R$ 7.299,00</td>
+                  <td><span class="status-badge pending">Pendente</span></td>
+                  <td><button class="btn-track">Detalhes</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Quero ser Vendedor -->
+        <div class="seller-cta-card fade-in">
+          <div class="seller-content">
+            <span class="premium-tag">Oportunidade</span>
+            <h3>Quero ser Vendedor</h3>
+            <p>Transforme sua paixão por tecnologia em lucro. Comece a vender na TechBuild Store hoje mesmo!</p>
+            <ul class="benefits-list">
+              <li>✅ Baixas comissões</li>
+              <li>✅ Pagamento rápido</li>
+              <li>✅ Suporte exclusivo</li>
+            </ul>
+            <button class="btn-seller">Solicitar Agora</button>
+          </div>
+          <div class="seller-glow"></div>
+        </div>
+      </section>
+
+      <!-- Seção: Favoritos -->
+      <section id="favoritos" class="content-section">
+        <div class="section-header-main">
+          <h1>Meus Favoritos</h1>
+          <p>Produtos que você amou e salvou para depois.</p>
+        </div>
+        <div class="fav-grid">
+          <!-- Produto Favorito 1 -->
+          <div class="fav-card">
+            <div class="fav-img">💻</div>
+            <div class="fav-info">
+              <h4>MacBook Air M3</h4>
+              <p class="fav-price">R$ 8.649,00</p>
+              <div class="fav-actions">
+                <button class="btn-add-cart">🛒 Adicionar</button>
+                <button class="btn-remove-fav">🗑️</button>
+              </div>
+            </div>
+          </div>
+          <!-- Produto Favorito 2 -->
+          <div class="fav-card">
+            <div class="fav-img">🎮</div>
+            <div class="fav-info">
+              <h4>PlayStation 5 Pro</h4>
+              <p class="fav-price">R$ 4.299,00</p>
+              <div class="fav-actions">
+                <button class="btn-add-cart">🛒 Adicionar</button>
+                <button class="btn-remove-fav">🗑️</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Seção: Cupons -->
+      <section id="cupons" class="content-section">
+        <div class="section-header-main">
+          <h1>Meus Cupons</h1>
+          <p>Aproveite descontos exclusivos na sua próxima compra.</p>
+        </div>
+        <div class="coupons-grid">
+          <div class="coupon-card">
+            <div class="coupon-main">
+              <h3>TECH10</h3>
+              <p>10% OFF em todo o site</p>
+            </div>
+            <div class="coupon-footer">
+              <span>Validade: 15/06/2026</span>
+              <button class="btn-copy">Copiar</button>
+            </div>
+          </div>
+          <div class="coupon-card premium">
+            <div class="coupon-main">
+              <h3>BUILDVIP</h3>
+              <p>R$ 200 de desconto acima de R$ 2000</p>
+            </div>
+            <div class="coupon-footer">
+              <span>Validade: 30/06/2026</span>
+              <button class="btn-copy">Copiar</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Seção: Configurações -->
+      <section id="configuracoes" class="content-section">
+        <div class="section-header-main">
+          <h1>Configurações</h1>
+          <p>Personalize sua experiência na plataforma.</p>
+        </div>
+
+        <div class="settings-group">
+          <h3>👤 Perfil</h3>
+          <div class="settings-card">
+            <div class="input-row">
+              <div class="input-group">
+                <label>Nome Completo</label>
+                <input type="text" id="inputName" />
+              </div>
+              <div class="input-group">
+                <label>Email</label>
+                <input type="email" id="inputEmail" />
+              </div>
+            </div>
+            <button class="btn-save">Salvar Alterações</button>
+          </div>
+        </div>
+
+        <div class="settings-group">
+          <h3>🔒 Segurança</h3>
+          <div class="settings-card">
+            <div class="input-group">
+              <label>Nova Senha</label>
+              <input type="password" placeholder="••••••••" />
+            </div>
+            <button class="btn-save secondary">Alterar Senha</button>
+          </div>
+        </div>
+
+        <div class="settings-group">
+          <h3>🌙 Aparência</h3>
+          <div class="settings-card theme-card">
+            <p>Escolha o seu tema preferido</p>
+            <div class="theme-toggle-wrapper">
+              <span>Modo Claro</span>
+              <button class="theme-toggle-btn" id="themeToggle">
+                <div class="toggle-circle"></div>
+              </button>
+              <span>Modo Escuro</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="settings-group">
+          <h3>🌍 Idioma</h3>
+          <div class="settings-card">
+            <select class="lang-select">
+              <option value="pt">Português (Brasil)</option>
+              <option value="en">English (US)</option>
+              <option value="es">Español</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <!-- Seção: Meus Pedidos -->
+      <section id="meus-pedidos" class="content-section">
+        <div class="section-header-main">
+          <h1>Meus Pedidos</h1>
+          <p>Acompanhe todos os seus pedidos e histórico de compras.</p>
+        </div>
+        <div class="orders-tabs">
+          <button class="orders-tab active" data-filter="todos">Todos</button>
+          <button class="orders-tab" data-filter="pendente">Pendentes</button>
+          <button class="orders-tab" data-filter="shipping">Em trânsito</button>
+          <button class="orders-tab" data-filter="delivered">Entregues</button>
+        </div>
+        <div class="recent-orders-section fade-in">
+          <div class="table-responsive">
+            <table class="modern-table">
+              <thead>
+                <tr>
+                  <th>Produto</th>
+                  <th>Data</th>
+                  <th>Valor</th>
+                  <th>Status</th>
+                  <th>Ação</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-status="delivered">
+                  <td><div class="table-prod"><span class="prod-emoji">🖥️</span><span>RTX 4070 Ti</span></div></td>
+                  <td>12 Mai 2026</td><td>R$ 3.249,00</td>
+                  <td><span class="status-badge delivered">Entregue</span></td>
+                  <td><button class="btn-track">Rastrear</button></td>
+                </tr>
+                <tr data-status="shipping">
+                  <td><div class="table-prod"><span class="prod-emoji">🎧</span><span>AirPods Pro</span></div></td>
+                  <td>28 Mai 2026</td><td>R$ 1.379,00</td>
+                  <td><span class="status-badge shipping">Enviado</span></td>
+                  <td><button class="btn-track">Rastrear</button></td>
+                </tr>
+                <tr data-status="pendente">
+                  <td><div class="table-prod"><span class="prod-emoji">📱</span><span>iPhone 16 Pro</span></div></td>
+                  <td>30 Mai 2026</td><td>R$ 7.299,00</td>
+                  <td><span class="status-badge pending">Pendente</span></td>
+                  <td><button class="btn-track">Detalhes</button></td>
+                </tr>
+                <tr data-status="delivered">
+                  <td><div class="table-prod"><span class="prod-emoji">🚁</span><span>DJI Mini 4 Pro</span></div></td>
+                  <td>05 Abr 2026</td><td>R$ 5.999,00</td>
+                  <td><span class="status-badge delivered">Entregue</span></td>
+                  <td><button class="btn-track">Rastrear</button></td>
+                </tr>
+                <tr data-status="delivered">
+                  <td><div class="table-prod"><span class="prod-emoji">🎮</span><span>PlayStation 5 Pro</span></div></td>
+                  <td>18 Mar 2026</td><td>R$ 4.299,00</td>
+                  <td><span class="status-badge delivered">Entregue</span></td>
+                  <td><button class="btn-track">Rastrear</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Seção: Carrinho -->
+      <section id="carrinho" class="content-section">
+        <div class="section-header-main">
+          <h1>Meu Carrinho</h1>
+          <p>Itens que você adicionou para comprar.</p>
+        </div>
+        <div class="recent-orders-section fade-in">
+          <div class="table-responsive">
+            <table class="modern-table">
+              <thead>
+                <tr><th>Produto</th><th>Qtd</th><th>Preço Unit.</th><th>Total</th><th></th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><div class="table-prod"><span class="prod-emoji">💻</span><span>MacBook Air M3</span></div></td>
+                  <td>1</td><td>R$ 8.649,00</td><td>R$ 8.649,00</td>
+                  <td><button class="btn-track cart-remove" data-row>Remover</button></td>
+                </tr>
+                <tr>
+                  <td><div class="table-prod"><span class="prod-emoji">🖱️</span><span>Mouse Logitech MX Master 3</span></div></td>
+                  <td>2</td><td>R$ 599,00</td><td>R$ 1.198,00</td>
+                  <td><button class="btn-track cart-remove" data-row>Remover</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div style="text-align:right;margin-top:20px">
+            <p style="font-size:18px;font-weight:700;color:var(--text);margin-bottom:16px">Total: <span style="color:var(--primary)">R$ 9.847,00</span></p>
+            <button class="btn-save" id="btnFinalizarCompra">Finalizar Compra →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Seção: Pagamentos -->
+      <section id="pagamentos" class="content-section">
+        <div class="section-header-main">
+          <h1>Formas de Pagamento</h1>
+          <p>Gerencie seus cartões e métodos de pagamento salvos.</p>
+        </div>
+        <div class="payment-grid fade-in">
+          <div class="payment-card">
+            <div class="payment-card-brand">💳</div>
+            <div class="payment-card-number">•••• •••• •••• 4242</div>
+            <div class="payment-card-name">DANIEL MARTINS · 12/27</div>
+          </div>
+        </div>
+        <button class="btn-add-address" style="margin-top:20px" id="btnAddCard">+ Adicionar cartão</button>
+      </section>
+
+      <!-- Seção: Endereços -->
+      <section id="enderecos" class="content-section">
+        <div class="section-header-main">
+          <h1>Meus Endereços</h1>
+          <p>Endereços cadastrados para entrega rápida.</p>
+        </div>
+        <button class="btn-add-address" id="btnAddAddress">+ Adicionar endereço</button>
+        <div class="address-grid fade-in">
+          <div class="address-card main-addr">
+            <span class="address-badge">🏠 Principal</span>
+            <h4>Daniel Martins</h4>
+            <p>Rua das Tecnologias, 1024<br>Apto 42 — Centro<br>Medianeira — PR, 85884-000<br>📞 (45) 99999-0000</p>
+          </div>
+          <div class="address-card">
+            <span class="address-badge" style="background:var(--bg3);color:var(--text2)">🏢 Trabalho</span>
+            <h4>Daniel Martins</h4>
+            <p>Av. Brasil, 500<br>Sala 10 — Empresarial<br>Medianeira — PR, 85884-000<br>📞 (45) 99888-1111</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Seção: Notificações -->
+      <section id="notificacoes" class="content-section">
+        <div class="section-header-main">
+          <h1>Notificações</h1>
+          <p>Escolha como deseja ser notificado.</p>
+        </div>
+        <div class="settings-group fade-in">
+          <h3>📧 E-mail</h3>
+          <div class="settings-card">
+            <div class="notif-list">
+              <div class="notif-item">
+                <div class="notif-item-info"><h4>Ofertas e promoções</h4><p>Receba os melhores descontos</p></div>
+                <div class="toggle-switch on" data-notif="ofertas"></div>
+              </div>
+              <div class="notif-item">
+                <div class="notif-item-info"><h4>Atualização de pedidos</h4><p>Status de envio e entrega</p></div>
+                <div class="toggle-switch on" data-notif="pedidos"></div>
+              </div>
+              <div class="notif-item">
+                <div class="notif-item-info"><h4>Novos produtos</h4><p>Lançamentos e novidades</p></div>
+                <div class="toggle-switch" data-notif="lancamentos"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="settings-group fade-in">
+          <h3>📱 Push</h3>
+          <div class="settings-card">
+            <div class="notif-list">
+              <div class="notif-item">
+                <div class="notif-item-info"><h4>Notificações push</h4><p>Alertas em tempo real</p></div>
+                <div class="toggle-switch on" data-notif="push"></div>
+              </div>
+              <div class="notif-item">
+                <div class="notif-item-info"><h4>Alertas de preço</h4><p>Quando favorito baixar de preço</p></div>
+                <div class="toggle-switch on" data-notif="price-alert"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Seção: Aparência -->
+      <section id="aparencia" class="content-section">
+        <div class="section-header-main">
+          <h1>Aparência</h1>
+          <p>Personalize o visual da plataforma.</p>
+        </div>
+        <div class="settings-group fade-in">
+          <h3>🌙 Tema</h3>
+          <div class="settings-card theme-card">
+            <p>Escolha o seu tema preferido</p>
+            <div class="theme-toggle-wrapper">
+              <span>Modo Claro</span>
+              <button class="theme-toggle-btn" id="themeToggleAparencia">
+                <div class="toggle-circle"></div>
+              </button>
+              <span>Modo Escuro</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Seção: Idioma -->
+      <section id="idioma" class="content-section">
+        <div class="section-header-main">
+          <h1>Idioma</h1>
+          <p>Escolha o idioma da plataforma.</p>
+        </div>
+        <div class="settings-group fade-in">
+          <div class="settings-card">
+            <select class="lang-select" id="langSelect">
+              <option value="pt">🇧🇷 Português (Brasil)</option>
+              <option value="en">🇺🇸 English (US)</option>
+              <option value="es">🇪🇸 Español</option>
+            </select>
+            <button class="btn-save" style="margin-top:16px" id="btnSaveLang">Salvar idioma</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Seção: Quero ser Vendedor -->
+      <section id="vendedor" class="content-section">
+        <div class="section-header-main">
+          <h1>Quero ser Vendedor</h1>
+          <p>Comece a vender seus produtos na TechBuild Store.</p>
+        </div>
+        <div class="seller-cta-card fade-in">
+          <div class="seller-content">
+            <span class="premium-tag">Oportunidade</span>
+            <h3>Venda na TechBuild Store</h3>
+            <p>Transforme sua paixão por tecnologia em lucro. Acesse milhares de clientes prontos para comprar!</p>
+            <ul class="benefits-list">
+              <li>✅ Baixas comissões</li>
+              <li>✅ Pagamento rápido</li>
+              <li>✅ Suporte exclusivo</li>
+              <li>✅ Painel completo</li>
+            </ul>
+            <button class="btn-seller" id="btnSellerVendedor">Solicitar Cadastro</button>
+          </div>
+          <div class="seller-glow"></div>
+        </div>
+      </section>
+
+      </main>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════════ -->
+  <footer class="main-footer">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo">🔧 TechBuild<span class="logo-accent">Store</span></div>
+          <p>A melhor experiência em tecnologia do Brasil.</p>
+        </div>
+        <div class="footer-links">
+          <h4>Links Rápidos</h4>
+          <a href="../home/index.html">Início</a>
+          <a href="#">Produtos</a>
+          <a href="#">Ofertas</a>
+        </div>
+        <div class="footer-links">
+          <h4>Suporte</h4>
+          <a href="#">Central de Ajuda</a>
+          <a href="../termos_privacidade/privacidade.html">Privacidade</a>
+          <a href="../termos_privacidade/termos.html">Termos de Uso</a>
+        </div>
+        <div class="footer-social">
+          <h4>Redes Sociais</h4>
+          <div class="social-icons">
+            <a href="#">📱</a>
+            <a href="#">📸</a>
+            <a href="#">🐦</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 TechBuild Store. Todos os direitos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="profile.js"></script>
+</body>
+</html>

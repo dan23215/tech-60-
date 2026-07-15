@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Termos de Uso — TechBuild Store</title>
+  <meta name="description" content="Termos de Uso da TechBuild Store. Leia com atenção antes de utilizar nossa plataforma." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ── RESET ── */
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    html { font-size:16px; scroll-behavior:smooth; }
+    body { font-family:'DM Sans',sans-serif; line-height:1.7; overflow-x:hidden; transition:background .3s,color .3s; }
+    a { text-decoration:none; color:inherit; }
+    button { cursor:pointer; border:none; background:none; font-family:inherit; }
+    ul, ol { list-style:none; }
+
+    /* ── TEMAS ── */
+    body.light {
+      --bg:#ffffff; --bg2:#f8fafc; --bg3:#f1f5f9;
+      --text:#0f172a; --text2:#475569; --text3:#94a3b8;
+      --primary:#2563EB; --primary2:#1d4ed8; --accent:#22C55E;
+      --card:#ffffff; --border:#e2e8f0;
+      --shadow:rgba(0,0,0,.08); --shadow-lg:rgba(0,0,0,.14);
+    }
+    body.dark {
+      --bg:#0B0B0B; --bg2:#111111; --bg3:#1a1a1a;
+      --text:#f1f5f9; --text2:#94a3b8; --text3:#475569;
+      --primary:#7F1D1D; --primary2:#991b1b; --accent:#B91C1C;
+      --card:#161616; --border:#2a2a2a;
+      --shadow:rgba(0,0,0,.4); --shadow-lg:rgba(0,0,0,.6);
+    }
+
+    /* ── TOAST ── */
+    .toast { position:fixed; bottom:28px; right:28px; background:var(--primary); color:#fff; padding:12px 22px; border-radius:12px; font-size:14px; font-weight:600; z-index:9999; opacity:0; transform:translateY(10px); transition:opacity .3s,transform .3s; pointer-events:none; }
+    .toast.show { opacity:1; transform:translateY(0); }
+
+    /* ── HEADER ── */
+    header { position:sticky; top:0; z-index:800; background:var(--bg); border-bottom:1px solid var(--border); backdrop-filter:blur(14px); }
+    .header-inner { max-width:1200px; margin:0 auto; padding:0 24px; height:64px; display:flex; align-items:center; justify-content:space-between; gap:16px; }
+    .logo { display:flex; align-items:center; gap:8px; font-family:'Syne',sans-serif; font-weight:800; font-size:20px; color:var(--primary); }
+    .logo-icon { width:34px; height:34px; background:var(--primary); border-radius:9px; display:flex; align-items:center; justify-content:center; font-size:17px; color:#fff; }
+    .logo-accent { color:var(--accent); }
+    .header-right { display:flex; align-items:center; gap:10px; }
+    .nav-btn { width:40px; height:40px; border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:18px; color:var(--text2); transition:background .2s,color .2s; }
+    .nav-btn:hover { background:var(--bg2); color:var(--primary); }
+    .back-link { font-size:13px; font-weight:600; color:var(--text2); padding:8px 16px; border-radius:20px; border:1px solid var(--border); transition:color .2s,border-color .2s; }
+    .back-link:hover { color:var(--primary); border-color:var(--primary); }
+
+    /* ── HERO ── */
+    .doc-hero { background:linear-gradient(135deg, var(--primary) 0%, var(--primary2) 100%); padding:56px 24px; text-align:center; }
+    .doc-hero-icon { font-size:52px; display:block; margin-bottom:16px; }
+    .doc-hero-title { font-family:'Syne',sans-serif; font-size:clamp(28px,4vw,42px); font-weight:800; color:#fff; margin-bottom:12px; }
+    .doc-hero-sub { color:rgba(255,255,255,.75); font-size:15px; max-width:560px; margin:0 auto 20px; }
+    .doc-hero-meta { display:flex; align-items:center; justify-content:center; gap:20px; flex-wrap:wrap; }
+    .doc-meta-item { background:rgba(255,255,255,.15); border:1px solid rgba(255,255,255,.25); border-radius:20px; padding:6px 16px; font-size:12px; font-weight:600; color:rgba(255,255,255,.9); }
+
+    /* ── LAYOUT ── */
+    .doc-layout { max-width:1200px; margin:0 auto; padding:48px 24px; display:grid; grid-template-columns:260px 1fr; gap:48px; align-items:start; }
+
+    /* Índice lateral */
+    .doc-toc { position:sticky; top:80px; background:var(--bg2); border:1px solid var(--border); border-radius:20px; padding:24px; }
+    .toc-title { font-family:'Syne',sans-serif; font-size:14px; font-weight:700; color:var(--text); text-transform:uppercase; letter-spacing:.07em; margin-bottom:16px; }
+    .toc-list { display:flex; flex-direction:column; gap:4px; }
+    .toc-item { font-size:13px; color:var(--text2); padding:7px 12px; border-radius:8px; transition:background .2s,color .2s; cursor:pointer; }
+    .toc-item:hover, .toc-item.active { background:var(--primary); color:#fff; }
+    .toc-divider { height:1px; background:var(--border); margin:10px 0; }
+
+    /* Conteúdo */
+    .doc-content { min-width:0; }
+
+    /* Alerta LGPD */
+    .lgpd-alert { display:flex; align-items:flex-start; gap:14px; background:rgba(37,99,235,.07); border:1px solid rgba(37,99,235,.2); border-radius:14px; padding:18px 20px; margin-bottom:40px; }
+    body.dark .lgpd-alert { background:rgba(127,29,29,.1); border-color:rgba(127,29,29,.3); }
+    .lgpd-alert-icon { font-size:22px; flex-shrink:0; margin-top:2px; }
+    .lgpd-alert p { font-size:13px; color:var(--text2); line-height:1.6; }
+    .lgpd-alert strong { color:var(--text); }
+
+    /* Seção */
+    .doc-section { margin-bottom:48px; scroll-margin-top:90px; }
+    .doc-section-num { display:inline-block; background:var(--primary); color:#fff; font-family:'Syne',sans-serif; font-size:11px; font-weight:700; padding:3px 10px; border-radius:20px; text-transform:uppercase; letter-spacing:.07em; margin-bottom:10px; }
+    .doc-section h2 { font-family:'Syne',sans-serif; font-size:22px; font-weight:800; color:var(--text); margin-bottom:16px; padding-bottom:12px; border-bottom:2px solid var(--border); }
+    .doc-section p { font-size:15px; color:var(--text2); margin-bottom:14px; }
+    .doc-section p:last-child { margin-bottom:0; }
+
+    /* Lista doc */
+    .doc-list { margin:12px 0 14px 0; display:flex; flex-direction:column; gap:8px; }
+    .doc-list li { font-size:15px; color:var(--text2); padding-left:20px; position:relative; }
+    .doc-list li::before { content:'›'; position:absolute; left:0; color:var(--primary); font-weight:700; }
+    .doc-list.ordered { counter-reset:doclist; }
+    .doc-list.ordered li { counter-increment:doclist; }
+    .doc-list.ordered li::before { content:counter(doclist)'.'; font-size:13px; font-weight:700; }
+
+    /* Destaque */
+    .doc-highlight { background:var(--bg2); border-left:4px solid var(--primary); border-radius:0 12px 12px 0; padding:16px 20px; margin:16px 0; }
+    .doc-highlight p { font-size:14px; color:var(--text2); margin:0; }
+    .doc-highlight strong { color:var(--text); }
+
+    /* Tabela */
+    .doc-table-wrap { overflow-x:auto; margin:16px 0; }
+    .doc-table { width:100%; border-collapse:collapse; font-size:14px; }
+    .doc-table th { background:var(--primary); color:#fff; font-weight:600; padding:12px 16px; text-align:left; font-size:13px; }
+    .doc-table td { padding:11px 16px; color:var(--text2); border-bottom:1px solid var(--border); }
+    .doc-table tr:last-child td { border-bottom:none; }
+    .doc-table tr:nth-child(even) td { background:var(--bg2); }
+
+    /* Contato card */
+    .contact-card { background:var(--bg2); border:1px solid var(--border); border-radius:16px; padding:24px; display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-top:16px; }
+    .contact-item { display:flex; flex-direction:column; gap:4px; }
+    .contact-item span:first-child { font-size:11px; font-weight:700; color:var(--text3); text-transform:uppercase; letter-spacing:.07em; }
+    .contact-item a, .contact-item span:last-child { font-size:14px; color:var(--primary); font-weight:600; }
+
+    /* Navegação entre documentos */
+    .doc-nav-bar { display:flex; align-items:center; justify-content:space-between; background:var(--bg2); border:1px solid var(--border); border-radius:16px; padding:20px 24px; margin-top:48px; flex-wrap:wrap; gap:12px; }
+    .doc-nav-label { font-size:12px; color:var(--text3); text-transform:uppercase; letter-spacing:.07em; margin-bottom:4px; }
+    .doc-nav-link { font-family:'Syne',sans-serif; font-size:15px; font-weight:700; color:var(--primary); }
+    .doc-nav-link:hover { text-decoration:underline; }
+
+    /* Botão topo */
+    .btn-top { position:fixed; bottom:28px; left:28px; width:44px; height:44px; border-radius:50%; background:var(--primary); color:#fff; font-size:20px; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 16px var(--shadow-lg); opacity:0; transform:translateY(10px); transition:opacity .3s,transform .3s; pointer-events:none; z-index:800; }
+    .btn-top.show { opacity:1; transform:translateY(0); pointer-events:auto; }
+
+    /* ── FOOTER ── */
+    footer { background:var(--bg2); border-top:1px solid var(--border); padding:32px 24px; text-align:center; }
+    .footer-copy { font-size:13px; color:var(--text3); }
+
+    /* ── RESPONSIVO ── */
+    @media (max-width:900px) {
+      .doc-layout { grid-template-columns:1fr; }
+      .doc-toc { position:static; }
+    }
+    @media (max-width:480px) {
+      .contact-card { grid-template-columns:1fr; }
+      .doc-hero { padding:40px 16px; }
+    }
+  </style>
+</head>
+<body class="light">
+
+  <div class="toast" id="toast"></div>
+  <button class="btn-top" id="btnTop" aria-label="Voltar ao topo">↑</button>
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-inner">
+      <a href="../home/index.html" class="logo">
+        <div class="logo-icon">🔧</div>
+        TechBuild<span class="logo-accent">Store</span>
+      </a>
+      <div class="header-right">
+        <button class="nav-btn" id="themeBtn" title="Alternar tema">🌙</button>
+        <a href="../home/index.html" class="back-link">← Voltar à loja</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <div class="doc-hero">
+    <span class="doc-hero-icon">📋</span>
+    <h1 class="doc-hero-title">Termos de Uso</h1>
+    <p class="doc-hero-sub">Leia atentamente antes de utilizar a plataforma TechBuild Store. Ao acessar nossos serviços, você concorda com os termos abaixo.</p>
+    <div class="doc-hero-meta">
+      <span class="doc-meta-item">📅 Última atualização: 30 de maio de 2026</span>
+      <span class="doc-meta-item">📌 Versão 2.1</span>
+      <span class="doc-meta-item">🇧🇷 Válido no Brasil</span>
+    </div>
+  </div>
+
+  <!-- CONTEÚDO -->
+  <div class="doc-layout">
+
+    <!-- ÍNDICE -->
+    <aside class="doc-toc">
+      <div class="toc-title">📑 Índice</div>
+      <div class="toc-list">
+        <div class="toc-item" onclick="scrollTo('s1')">1. Aceitação dos Termos</div>
+        <div class="toc-item" onclick="scrollTo('s2')">2. Descrição dos Serviços</div>
+        <div class="toc-item" onclick="scrollTo('s3')">3. Cadastro e Conta</div>
+        <div class="toc-item" onclick="scrollTo('s4')">4. Produtos e Preços</div>
+        <div class="toc-item" onclick="scrollTo('s5')">5. Pagamentos</div>
+        <div class="toc-item" onclick="scrollTo('s6')">6. Entrega e Frete</div>
+        <div class="toc-item" onclick="scrollTo('s7')">7. Trocas e Devoluções</div>
+        <div class="toc-item" onclick="scrollTo('s8')">8. Propriedade Intelectual</div>
+        <div class="toc-item" onclick="scrollTo('s9')">9. Conduta do Usuário</div>
+        <div class="toc-item" onclick="scrollTo('s10')">10. Responsabilidades</div>
+        <div class="toc-item" onclick="scrollTo('s11')">11. Suspensão e Encerramento</div>
+        <div class="toc-item" onclick="scrollTo('s12')">12. Lei Aplicável</div>
+        <div class="toc-item" onclick="scrollTo('s13')">13. Contato</div>
+        <div class="toc-divider"></div>
+        <div class="toc-item" onclick="window.location.href='privacidade.html'">🔒 Política de Privacidade →</div>
+      </div>
+    </aside>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="doc-content">
+
+      <div class="lgpd-alert">
+        <span class="lgpd-alert-icon">ℹ️</span>
+        <p><strong>Aviso importante:</strong> Este documento foi elaborado em conformidade com o <strong>Código de Defesa do Consumidor (Lei nº 8.078/1990)</strong>, a <strong>Lei Geral de Proteção de Dados — LGPD (Lei nº 13.709/2018)</strong> e o <strong>Marco Civil da Internet (Lei nº 12.965/2014)</strong>. Ao utilizar nossos serviços, você declara ter lido e concordado com estes termos.</p>
+      </div>
+
+      <!-- 1 -->
+      <div class="doc-section" id="s1">
+        <span class="doc-section-num">Cláusula 1</span>
+        <h2>Aceitação dos Termos</h2>
+        <p>Ao acessar, navegar ou utilizar o site, aplicativo ou qualquer serviço oferecido pela <strong>TechBuild Store</strong> ("Plataforma"), o usuário declara ter lido, compreendido e concordado integralmente com os presentes Termos de Uso ("Termos").</p>
+        <p>Caso não concorde com qualquer disposição aqui prevista, o usuário deverá abster-se de utilizar a Plataforma. O uso continuado após alterações publicadas implica aceitação automática das condições atualizadas.</p>
+        <div class="doc-highlight">
+          <p><strong>Atenção:</strong> Estes Termos podem ser alterados a qualquer momento. Notificaremos os usuários cadastrados por e-mail em caso de alterações relevantes com, no mínimo, 10 (dez) dias de antecedência.</p>
+        </div>
+      </div>
+
+      <!-- 2 -->
+      <div class="doc-section" id="s2">
+        <span class="doc-section-num">Cláusula 2</span>
+        <h2>Descrição dos Serviços</h2>
+        <p>A TechBuild Store é uma plataforma de comércio eletrônico especializada em produtos de tecnologia, incluindo computadores, smartphones, periféricos, games, drones, equipamentos de áudio e acessórios.</p>
+        <p>Os serviços oferecidos incluem:</p>
+        <ul class="doc-list">
+          <li>Catálogo online de produtos com descrições, imagens e especificações técnicas</li>
+          <li>Sistema de busca, filtros e comparação de produtos</li>
+          <li>Carrinho de compras e processamento de pedidos</li>
+          <li>Acompanhamento de status e rastreamento de entregas</li>
+          <li>Gestão de conta, favoritos e histórico de pedidos</li>
+          <li>Programa de pontos e benefícios para clientes cadastrados</li>
+          <li>Atendimento ao cliente via chat, e-mail e telefone</li>
+        </ul>
+        <p>A TechBuild Store reserva-se o direito de modificar, suspender ou descontinuar qualquer funcionalidade da Plataforma, a qualquer momento, mediante comunicação prévia quando possível.</p>
+      </div>
+
+      <!-- 3 -->
+      <div class="doc-section" id="s3">
+        <span class="doc-section-num">Cláusula 3</span>
+        <h2>Cadastro e Conta de Usuário</h2>
+        <p>Para realizar compras e acessar funcionalidades completas da Plataforma, é necessário criar uma conta mediante fornecimento de dados pessoais verídicos e completos.</p>
+        <p>O usuário declara que:</p>
+        <ul class="doc-list">
+          <li>Tem capacidade jurídica plena (maior de 18 anos) ou está devidamente assistido/representado</li>
+          <li>As informações fornecidas no cadastro são verdadeiras, precisas e completas</li>
+          <li>Manterá os dados cadastrais atualizados</li>
+          <li>É o único responsável por manter a confidencialidade de sua senha e dados de acesso</li>
+          <li>Notificará imediatamente a TechBuild Store sobre qualquer uso não autorizado de sua conta</li>
+        </ul>
+        <p>É vedado o compartilhamento de credenciais de acesso com terceiros. A TechBuild Store não se responsabiliza por prejuízos decorrentes do uso indevido da conta por negligência do usuário.</p>
+        <div class="doc-highlight">
+          <p><strong>Menores de 18 anos:</strong> O cadastro e a realização de compras por menores de 18 anos somente são permitidos com autorização expressa e participação de responsável legal, que responderá solidariamente por todos os atos praticados pelo menor.</p>
+        </div>
+      </div>
+
+      <!-- 4 -->
+      <div class="doc-section" id="s4">
+        <span class="doc-section-num">Cláusula 4</span>
+        <h2>Produtos, Preços e Disponibilidade</h2>
+        <p>As informações sobre produtos, incluindo descrições, imagens, especificações técnicas e preços, são fornecidas pelos fabricantes e/ou distribuidores. A TechBuild Store emprega esforços razoáveis para manter a precisão dessas informações, mas não garante sua absoluta exatidão.</p>
+        <p>Em relação aos preços:</p>
+        <ul class="doc-list">
+          <li>Os preços são exibidos em Reais (BRL) e incluem impostos aplicáveis, exceto quando indicado de outra forma</li>
+          <li>O frete é calculado separadamente no momento do pedido</li>
+          <li>Os preços podem ser alterados sem aviso prévio, respeitando-se o preço vigente no momento da confirmação do pedido</li>
+          <li>Erros de digitação ou precificação são passíveis de correção antes da confirmação da compra, podendo o pedido ser cancelado com reembolso integral</li>
+          <li>Promoções e descontos têm prazo e estoque limitados, conforme indicado em cada oferta</li>
+        </ul>
+        <p>A disponibilidade dos produtos está sujeita ao estoque e pode ser atualizada em tempo real. O recebimento de confirmação de pedido não garante a disponibilidade do produto; em caso de indisponibilidade após a confirmação, o usuário será notificado e terá direito ao reembolso integral.</p>
+      </div>
+
+      <!-- 5 -->
+      <div class="doc-section" id="s5">
+        <span class="doc-section-num">Cláusula 5</span>
+        <h2>Pagamentos</h2>
+        <p>A TechBuild Store aceita as seguintes formas de pagamento:</p>
+        <div class="doc-table-wrap">
+          <table class="doc-table">
+            <thead>
+              <tr><th>Forma de Pagamento</th><th>Parcelamento</th><th>Prazo de Compensação</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Cartão de crédito (Visa, Mastercard, Elo, Amex)</td><td>Até 12x (com juros a partir da 4ª parcela)</td><td>Imediato</td></tr>
+              <tr><td>PIX</td><td>À vista (5% de desconto)</td><td>Imediato</td></tr>
+              <tr><td>Boleto bancário</td><td>À vista</td><td>Até 3 dias úteis</td></tr>
+              <tr><td>Cartão de débito</td><td>À vista</td><td>Imediato</td></tr>
+              <tr><td>Carteira digital (PayPal, PicPay)</td><td>Conforme política do emissor</td><td>Imediato</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Todas as transações são processadas por gateways de pagamento certificados e seguros, em conformidade com o padrão PCI-DSS. A TechBuild Store não armazena dados completos de cartões de crédito.</p>
+        <p>Em caso de suspeita de fraude, a TechBuild Store reserva-se o direito de solicitar documentação adicional, suspender ou cancelar o pedido, sem prejuízo de comunicação aos órgãos competentes.</p>
+      </div>
+
+      <!-- 6 -->
+      <div class="doc-section" id="s6">
+        <span class="doc-section-num">Cláusula 6</span>
+        <h2>Entrega e Frete</h2>
+        <p>O prazo e o custo de entrega variam conforme a localidade de destino, o tipo de produto e a modalidade de envio escolhida. Os prazos estimados iniciam-se após a confirmação do pagamento e aprovação do pedido.</p>
+        <ul class="doc-list">
+          <li>Os prazos de entrega são estimativas e podem sofrer variações por fatores externos (greves, desastres naturais, feriados)</li>
+          <li>O código de rastreamento será disponibilizado por e-mail após o despacho do produto</li>
+          <li>No caso de entrega não realizada por ausência do destinatário, será feita nova tentativa em até 2 dias úteis</li>
+          <li>Após 2 tentativas frustradas, o produto retornará ao estoque e o pedido poderá ser cancelado com reembolso do valor do produto</li>
+          <li>A responsabilidade pela integridade do produto durante o transporte é da transportadora contratada</li>
+        </ul>
+        <p>Em caso de avaria ou extravio durante o transporte, o usuário deverá registrar a ocorrência em até 48 horas após o recebimento, acompanhada de fotos e descrição detalhada.</p>
+      </div>
+
+      <!-- 7 -->
+      <div class="doc-section" id="s7">
+        <span class="doc-section-num">Cláusula 7</span>
+        <h2>Trocas, Devoluções e Garantia</h2>
+        <p>Em conformidade com o <strong>Código de Defesa do Consumidor</strong>, o usuário tem os seguintes direitos:</p>
+        <ul class="doc-list">
+          <li><strong>Arrependimento:</strong> 7 (sete) dias corridos a partir do recebimento do produto, sem necessidade de justificativa, com reembolso integral incluindo frete</li>
+          <li><strong>Vício aparente:</strong> Prazo de 30 dias para produtos não duráveis e 90 dias para produtos duráveis (eletrônicos), a partir do recebimento</li>
+          <li><strong>Vício oculto:</strong> Prazo de 30 ou 90 dias, conforme a durabilidade, contados a partir da descoberta do defeito</li>
+          <li><strong>Garantia legal:</strong> Assegurada pelo fabricante, conforme especificado na documentação do produto</li>
+        </ul>
+        <p>Para solicitar troca ou devolução, o produto deve ser devolvido nas condições originais, com embalagem, acessórios e nota fiscal. O reembolso será processado em até 10 dias úteis após o recebimento e avaliação do produto devolvido.</p>
+        <div class="doc-highlight">
+          <p><strong>Garantia estendida:</strong> A TechBuild Store oferece opcionalmente garantia estendida para produtos selecionados, com cobertura e condições específicas informadas no ato da compra.</p>
+        </div>
+      </div>
+
+      <!-- 8 -->
+      <div class="doc-section" id="s8">
+        <span class="doc-section-num">Cláusula 8</span>
+        <h2>Propriedade Intelectual</h2>
+        <p>Todo o conteúdo da Plataforma — incluindo mas não se limitando a textos, imagens, logotipos, ícones, layout, código-fonte, design, marca "TechBuild Store" e demais elementos — é de titularidade da TechBuild Store ou licenciado de terceiros, e está protegido pelas leis de propriedade intelectual brasileiras e internacionais.</p>
+        <p>É expressamente proibido, sem autorização prévia e por escrito:</p>
+        <ul class="doc-list">
+          <li>Reproduzir, copiar, distribuir ou modificar qualquer conteúdo da Plataforma</li>
+          <li>Usar a marca TechBuild Store ou seus elementos para fins comerciais</li>
+          <li>Realizar engenharia reversa, descompilar ou extrair código-fonte da Plataforma</li>
+          <li>Criar obras derivadas baseadas no conteúdo da Plataforma</li>
+        </ul>
+        <p>O usuário concede à TechBuild Store uma licença não exclusiva, gratuita e irrevogável para utilizar avaliações, comentários e conteúdos enviados na Plataforma, para fins de divulgação e melhoria dos serviços.</p>
+      </div>
+
+      <!-- 9 -->
+      <div class="doc-section" id="s9">
+        <span class="doc-section-num">Cláusula 9</span>
+        <h2>Conduta do Usuário</h2>
+        <p>O usuário compromete-se a utilizar a Plataforma de forma lícita, ética e em conformidade com estes Termos. São expressamente vedadas as seguintes condutas:</p>
+        <ul class="doc-list">
+          <li>Fornecer informações falsas, enganosas ou fraudulentas no cadastro ou em qualquer interação na Plataforma</li>
+          <li>Utilizar robôs, scrapers ou meios automatizados para acessar ou coletar dados da Plataforma sem autorização</li>
+          <li>Tentar acessar áreas restritas ou sistemas da Plataforma sem autorização</li>
+          <li>Publicar conteúdo ofensivo, difamatório, obsceno, discriminatório ou que viole direitos de terceiros</li>
+          <li>Realizar compras fraudulentas ou utilizar meios de pagamento de terceiros sem autorização</li>
+          <li>Interferir no funcionamento normal da Plataforma ou de sua infraestrutura técnica</li>
+          <li>Revender produtos adquiridos na Plataforma em volumes que configurem atividade comercial não autorizada</li>
+        </ul>
+        <p>O descumprimento dessas vedações poderá resultar na suspensão ou encerramento da conta, cancelamento de pedidos e/ou adoção de medidas legais cabíveis.</p>
+      </div>
+
+      <!-- 10 -->
+      <div class="doc-section" id="s10">
+        <span class="doc-section-num">Cláusula 10</span>
+        <h2>Limitação de Responsabilidade</h2>
+        <p>A TechBuild Store não será responsável por danos indiretos, incidentais, especiais, punitivos ou consequentes decorrentes do uso ou da impossibilidade de uso da Plataforma, incluindo:</p>
+        <ul class="doc-list">
+          <li>Interrupções temporárias do serviço por manutenção, falhas técnicas ou causas de força maior</li>
+          <li>Conteúdo fornecido por terceiros (fabricantes, distribuidores, usuários)</li>
+          <li>Vírus ou código malicioso introduzidos por terceiros na Plataforma</li>
+          <li>Perda de dados decorrente de falhas nos sistemas do usuário</li>
+          <li>Decisões de compra baseadas em informações de produtos fornecidas por fabricantes</li>
+        </ul>
+        <p>A responsabilidade total da TechBuild Store, em qualquer circunstância, limita-se ao valor pago pelo usuário no pedido específico que originou o dano, ressalvados os direitos assegurados pelo Código de Defesa do Consumidor.</p>
+      </div>
+
+      <!-- 11 -->
+      <div class="doc-section" id="s11">
+        <span class="doc-section-num">Cláusula 11</span>
+        <h2>Suspensão e Encerramento de Conta</h2>
+        <p>A TechBuild Store reserva-se o direito de suspender ou encerrar a conta do usuário, a qualquer momento, mediante notificação, nos seguintes casos:</p>
+        <ul class="doc-list">
+          <li>Violação destes Termos de Uso ou da Política de Privacidade</li>
+          <li>Suspeita de fraude, chargebacks abusivos ou atividade criminosa</li>
+          <li>Conduta ofensiva ou prejudicial a outros usuários, colaboradores ou à Plataforma</li>
+          <li>Inatividade prolongada da conta (superior a 24 meses)</li>
+          <li>Solicitação do próprio usuário</li>
+        </ul>
+        <p>O usuário pode solicitar o encerramento de sua conta a qualquer momento pelo painel de configurações ou através dos canais de atendimento. O encerramento não afeta pedidos em andamento nem obrigações já assumidas.</p>
+        <p>Dados pessoais serão tratados conforme a Política de Privacidade e a LGPD após o encerramento da conta.</p>
+      </div>
+
+      <!-- 12 -->
+      <div class="doc-section" id="s12">
+        <span class="doc-section-num">Cláusula 12</span>
+        <h2>Lei Aplicável e Foro</h2>
+        <p>Estes Termos são regidos e interpretados de acordo com as leis da <strong>República Federativa do Brasil</strong>, em especial:</p>
+        <ul class="doc-list">
+          <li>Código de Defesa do Consumidor (Lei nº 8.078/1990)</li>
+          <li>Lei Geral de Proteção de Dados — LGPD (Lei nº 13.709/2018)</li>
+          <li>Marco Civil da Internet (Lei nº 12.965/2014)</li>
+          <li>Código Civil Brasileiro (Lei nº 10.406/2002)</li>
+        </ul>
+        <p>Fica eleito o foro da comarca de <strong>Medianeira — Paraná</strong> para dirimir quaisquer controvérsias decorrentes destes Termos, renunciando as partes a qualquer outro, por mais privilegiado que seja, exceto nos casos em que a legislação consumerista determine foro diverso em benefício do consumidor.</p>
+        <p>Antes de recorrer ao Poder Judiciário, o usuário poderá registrar reclamações através do <strong>Procon</strong> ou da plataforma <strong>consumidor.gov.br</strong>.</p>
+      </div>
+
+      <!-- 13 -->
+      <div class="doc-section" id="s13">
+        <span class="doc-section-num">Cláusula 13</span>
+        <h2>Contato e Atendimento</h2>
+        <p>Para dúvidas, reclamações ou sugestões relacionadas a estes Termos de Uso ou aos serviços da TechBuild Store, o usuário pode entrar em contato pelos seguintes canais:</p>
+        <div class="contact-card">
+          <div class="contact-item">
+            <span>📧 E-mail</span>
+            <a href="mailto:suporte@techbuildstore.com.br">suporte@techbuildstore.com.br</a>
+          </div>
+          <div class="contact-item">
+            <span>📞 Telefone</span>
+            <span>(45) 3333-0000</span>
+          </div>
+          <div class="contact-item">
+            <span>💬 Chat</span>
+            <span>Seg–Sex, 8h às 18h</span>
+          </div>
+          <div class="contact-item">
+            <span>📍 Endereço</span>
+            <span>Medianeira — PR, Brasil</span>
+          </div>
+        </div>
+        <p style="margin-top:16px">O tempo de resposta para e-mails é de até <strong>2 dias úteis</strong>. Para urgências, recomendamos o contato via chat ou telefone.</p>
+      </div>
+
+      <!-- NAV ENTRE DOCUMENTOS -->
+      <div class="doc-nav-bar">
+        <div>
+          <div class="doc-nav-label">Documento relacionado</div>
+          <a href="privacidade.html" class="doc-nav-link">🔒 Política de Privacidade →</a>
+        </div>
+        <div style="text-align:right">
+          <div class="doc-nav-label">Voltar para</div>
+          <a href="../home/index.html" class="doc-nav-link">🏠 Página inicial</a>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <p class="footer-copy">© 2026 TechBuild Store — CNPJ: 00.000.000/0001-00 — Todos os direitos reservados.</p>
+  </footer>
+
+  <script>
+    // Tema
+    (function(){
+      const btn=document.getElementById('themeBtn'),body=document.body,KEY='tb_theme';
+      function apply(dark){body.classList.toggle('dark',dark);body.classList.toggle('light',!dark);if(btn)btn.textContent=dark?'☀️':'🌙';localStorage.setItem(KEY,dark?'dark':'light');}
+      const s=localStorage.getItem(KEY);s?apply(s==='dark'):apply(window.matchMedia('(prefers-color-scheme: dark)').matches);
+      btn?.addEventListener('click',()=>apply(!body.classList.contains('dark')));
+    })();
+
+    // Scroll spy TOC
+    const sections=document.querySelectorAll('.doc-section');
+    const tocItems=document.querySelectorAll('.toc-item');
+    function scrollTo(id){document.getElementById(id)?.scrollIntoView({behavior:'smooth',block:'start'});}
+    const io=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){tocItems.forEach(t=>t.classList.remove('active'));const id=e.target.id;const match=[...tocItems].find(t=>t.getAttribute('onclick')?.includes(id));match?.classList.add('active');}});},{threshold:.4});
+    sections.forEach(s=>io.observe(s));
+
+    // Botão topo
+    const btnTop=document.getElementById('btnTop');
+    window.addEventListener('scroll',()=>{btnTop.classList.toggle('show',window.scrollY>400);},{passive:true});
+    btnTop.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+  </script>
+</body>
+</html>

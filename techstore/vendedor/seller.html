@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>📊 Área do Vendedor — TechBuild Store</title>
+  <meta name="description" content="Painel profissional para gerenciar suas vendas na TechBuild Store." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="../home/styles.css" />
+  <link rel="stylesheet" href="seller.css" />
+</head>
+<body class="light">
+
+  <!-- ─── OVERLAYS ─── -->
+  <div class="toast" id="toast"></div>
+
+  <!-- ═══════════════════════════════════════════
+       HEADER
+  ═══════════════════════════════════════════ -->
+  <header id="sellerHeader" class="seller-header">
+    <div class="seller-header-inner">
+      <a href="../home/index.html" class="seller-logo">
+        <div class="seller-logo-icon">🔧</div>
+        TechBuild<span class="seller-logo-accent">Seller</span>
+      </a>
+
+      <div class="seller-search-wrap">
+        <span class="seller-search-icon">🔍</span>
+        <input type="search" id="sellerSearch" class="seller-search-input" placeholder="Buscar..." />
+      </div>
+
+      <nav class="seller-header-actions">
+        <button class="seller-header-btn" id="sellerNotifBtn" title="Notificações">
+          🔔<span class="seller-notif-badge">2</span>
+        </button>
+        <button class="seller-header-btn" id="sellerThemeBtn" title="Tema">🌙</button>
+        <button class="seller-header-btn" id="sellerProfileBtn" title="Perfil">👤</button>
+        <button class="seller-hamburger" id="sellerHamburger">☰</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════════════════
+       MAIN LAYOUT
+  ═══════════════════════════════════════════ -->
+  <div class="seller-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="seller-sidebar" id="sellerSidebar">
+      <nav class="seller-sidebar-nav">
+        <a href="#" class="seller-nav-item active" data-page="products">
+          <span class="seller-nav-icon">📦</span>
+          <span class="seller-nav-label">Produtos</span>
+        </a>
+        <a href="#" class="seller-nav-item" data-page="add-product">
+          <span class="seller-nav-icon">➕</span>
+          <span class="seller-nav-label">Adicionar Produto</span>
+        </a>
+        <a href="#" class="seller-nav-item" data-page="orders">
+          <span class="seller-nav-icon">🛒</span>
+          <span class="seller-nav-label">Pedidos</span>
+        </a>
+        <a href="#" class="seller-nav-item" data-page="messages">
+          <span class="seller-nav-icon">💬</span>
+          <span class="seller-nav-label">Mensagens</span>
+        </a>
+        <a href="#" class="seller-nav-item" data-page="settings">
+          <span class="seller-nav-icon">⚙️</span>
+          <span class="seller-nav-label">Configurações</span>
+        </a>
+        <a href="#" class="seller-nav-item seller-nav-logout" data-page="logout">
+          <span class="seller-nav-icon">🚪</span>
+          <span class="seller-nav-label">Sair</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="seller-main">
+
+      <!-- ── PRODUTOS ── -->
+      <section class="seller-page active" id="products-page">
+        <div class="seller-page-header">
+          <h1>Meus Produtos</h1>
+          <a href="#" class="seller-btn-primary" data-page="add-product" onclick="navigateToPage('add-product'); return false;">➕ Adicionar Produto</a>
+        </div>
+
+        <div class="seller-filters">
+          <input type="text" id="productSearch" class="seller-filter-input" placeholder="🔍 Buscar produtos..." />
+          <select id="productStatus" class="seller-filter-select">
+            <option value="">Status: Todos</option>
+            <option value="active">Ativo</option>
+            <option value="inactive">Inativo</option>
+          </select>
+        </div>
+
+        <div class="seller-products-table">
+          <table>
+            <thead>
+              <tr>
+                <th>Produto</th>
+                <th>Estoque</th>
+                <th>Preço</th>
+                <th>Vendas</th>
+                <th>Status</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody id="productsTableBody">
+              <!-- Preenchido via JS -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ── ADICIONAR PRODUTO ── -->
+      <section class="seller-page" id="add-product-page">
+        <div class="seller-page-header">
+          <h1>Adicionar Novo Produto</h1>
+        </div>
+
+        <form class="seller-product-form" id="productForm">
+          <div class="seller-form-group">
+            <label>Nome do Produto</label>
+            <input type="text" placeholder="Ex: RTX 4090 24GB" required />
+          </div>
+
+          <div class="seller-form-group">
+            <label>Descrição</label>
+            <textarea placeholder="Descreva seu produto..." rows="4" required></textarea>
+          </div>
+
+          <div class="seller-form-row">
+            <div class="seller-form-group">
+              <label>Categoria</label>
+              <select required>
+                <option>Computadores</option>
+                <option>Smartphones</option>
+                <option>Games</option>
+                <option>Áudio</option>
+                <option>Drones</option>
+                <option>Casa Inteligente</option>
+              </select>
+            </div>
+
+            <div class="seller-form-group">
+              <label>Marca</label>
+              <input type="text" placeholder="Ex: NVIDIA" required />
+            </div>
+          </div>
+
+          <div class="seller-form-row">
+            <div class="seller-form-group">
+              <label>Preço (R$)</label>
+              <input type="number" placeholder="0.00" step="0.01" required />
+            </div>
+
+            <div class="seller-form-group">
+              <label>Desconto (%)</label>
+              <input type="number" placeholder="0" min="0" max="100" />
+            </div>
+
+            <div class="seller-form-group">
+              <label>Estoque</label>
+              <input type="number" placeholder="0" required />
+            </div>
+          </div>
+
+          <div class="seller-form-group">
+            <label>Imagens</label>
+            <div class="seller-upload-area" id="uploadArea">
+              <span>📸 Arraste imagens aqui ou clique para selecionar</span>
+              <input type="file" id="imageInput" multiple accept="image/*" style="display: none;" />
+            </div>
+            <div id="imagePreview" class="seller-image-preview"></div>
+          </div>
+
+          <div class="seller-form-actions">
+            <button type="submit" class="seller-btn-primary">✅ Publicar Produto</button>
+            <button type="reset" class="seller-btn-secondary">🔄 Limpar</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- ── PEDIDOS ── -->
+      <section class="seller-page" id="orders-page">
+        <div class="seller-page-header">
+          <h1>Pedidos</h1>
+        </div>
+
+        <div class="seller-orders-list" id="ordersList">
+          <!-- Preenchido via JS -->
+        </div>
+      </section>
+
+      <!-- ── MENSAGENS ── -->
+      <section class="seller-page" id="messages-page">
+        <div class="seller-page-header">
+          <h1>Mensagens</h1>
+        </div>
+
+        <div class="seller-messages-container">
+          <div class="seller-messages-list" id="messagesList">
+            <!-- Preenchido via JS -->
+          </div>
+
+          <div class="seller-message-chat" id="messageChat" style="display: none;">
+            <div class="seller-message-header">
+              <button class="seller-btn-back" onclick="closeChat()">← Voltar</button>
+              <h3 id="chatCustomer"></h3>
+            </div>
+            <div class="seller-message-body" id="chatBody"></div>
+            <div class="seller-message-input">
+              <input type="text" id="messageInput" placeholder="Digite sua mensagem..." />
+              <button onclick="sendMessage()" class="seller-btn-send">Enviar</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── CONFIGURAÇÕES ── -->
+      <section class="seller-page" id="settings-page">
+        <div class="seller-page-header">
+          <h1>Configurações</h1>
+        </div>
+
+        <div class="seller-settings-form">
+          <div class="seller-form-group">
+            <label>Nome da Loja</label>
+            <input type="text" value="Minha Loja Tech" />
+          </div>
+
+          <div class="seller-form-group">
+            <label>Email</label>
+            <input type="email" value="vendedor@techbuild.com" />
+          </div>
+
+          <div class="seller-form-group">
+            <label>Telefone</label>
+            <input type="tel" value="(11) 98765-4321" />
+          </div>
+
+          <div class="seller-form-group">
+            <label>Idioma</label>
+            <select id="languageSelect">
+              <option value="pt">🇧🇷 Português</option>
+              <option value="en">🇺🇸 English</option>
+              <option value="es">🇪🇸 Español</option>
+            </select>
+          </div>
+
+          <div class="seller-form-group">
+            <label>
+              <input type="checkbox" checked /> Notificações por Email
+            </label>
+          </div>
+
+          <button class="seller-btn-primary" onclick="saveSettings()">💾 Salvar Configurações</button>
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+  <!-- Scripts -->
+  <script src="../home/scripts.js"></script>
+  <script src="seller.js"></script>
+</body>
+</html>

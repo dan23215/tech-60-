@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🎮 Zona Gamer — TechBuild Store</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  
+  <!-- CSS -->
+  <link rel="stylesheet" href="gamer.css" />
+</head>
+<body class="gamer-body">
+
+  <!-- ═══════════════════════════════════════════
+       PARTÍCULAS DE FUNDO
+  ═══════════════════════════════════════════ -->
+  <div class="particles-container" id="particlesContainer"></div>
+
+  <!-- ═══════════════════════════════════════════
+       HEADER GAMER
+  ═══════════════════════════════════════════ -->
+  <header class="gamer-header">
+    <div class="header-inner">
+      <a href="../index.html" class="gamer-logo">
+        <span class="logo-icon">⚡</span>
+        TechBuild<span class="logo-accent">GAMER</span>
+      </a>
+
+      <div class="search-wrap">
+        <input type="search" class="search-input" placeholder="Buscar setup gamer..." />
+        <button class="search-btn">🔍</button>
+      </div>
+
+      <nav class="gamer-nav">
+        <a href="#" class="nav-item">❤️ Favoritos</a>
+        <a href="#" class="nav-item">🛒 Carrinho</a>
+        <a href="#" class="nav-item">🔔 Notificações</a>
+        <button class="nav-item" id="themeToggle">🌙 Tema</button>
+        <a href="#" class="nav-item">👤 Perfil</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════════════════
+       HERO SLIDER
+  ═══════════════════════════════════════════ -->
+  <section class="hero-slider">
+    <div class="slides-container" id="slidesContainer">
+      <!-- Slides serão inseridos via JS -->
+    </div>
+    <button class="slider-arrow prev" id="prevSlide">◀</button>
+    <button class="slider-arrow next" id="nextSlide">▶</button>
+    <div class="slider-dots" id="sliderDots"></div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       CATEGORIAS GAMER
+  ═══════════════════════════════════════════ -->
+  <section class="gamer-categories">
+    <h2 class="section-title">🎯 Categorias Gamer</h2>
+    <div class="categories-grid" id="categoriesGrid">
+      <!-- Categorias serão inseridas via JS -->
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       PCs GAMER
+  ═══════════════════════════════════════════ -->
+  <section class="pcs-gamer">
+    <h2 class="section-title">🖥️ PCs Gamer Premium</h2>
+    <div class="carousel-container">
+      <button class="carousel-arrow prev" id="pcsPrev">◀</button>
+      <div class="carousel-items" id="pcsCarousel">
+        <!-- PCs serão inseridos via JS -->
+      </div>
+      <button class="carousel-arrow next" id="pcsNext">▶</button>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       CONSOLES
+  ═══════════════════════════════════════════ -->
+  <section class="consoles-section">
+    <h2 class="section-title">🎮 Consoles de Última Geração</h2>
+    <div class="consoles-grid" id="consolesGrid">
+      <!-- Consoles serão inseridos via JS -->
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       GAME PASS & SERVIÇOS
+  ═══════════════════════════════════════════ -->
+  <section class="gamepass-section">
+    <h2 class="section-title">☁️ Game Pass & Serviços</h2>
+    <div class="services-grid" id="servicesGrid">
+      <!-- Serviços serão inseridos via JS -->
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       GIFT CARDS
+  ═══════════════════════════════════════════ -->
+  <section class="giftcards-section">
+    <h2 class="section-title">🎁 Gift Cards Premium</h2>
+    <div class="giftcards-grid" id="giftcardsGrid">
+      <!-- Gift Cards serão inseridos via JS -->
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       JOGOS ONLINE
+  ═══════════════════════════════════════════ -->
+  <section class="games-section">
+    <h2 class="section-title">🎮 Jogos Online em Destaque</h2>
+    <div class="games-grid" id="gamesGrid">
+      <!-- Jogos serão inseridos via JS -->
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       OFERTAS RELÂMPAGO
+  ═══════════════════════════════════════════ -->
+  <section class="flash-deals">
+    <div class="flash-header">
+      <h2 class="section-title">⚡ Ofertas Relâmpago</h2>
+      <div class="flash-timer" id="flashTimer">00:00:00</div>
+    </div>
+    <div class="flash-deals-grid" id="flashDealsGrid">
+      <!-- Ofertas serão inseridas via JS -->
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       MONTE SEU SETUP
+  ═══════════════════════════════════════════ -->
+  <section class="build-setup">
+    <h2 class="section-title">🛠️ Monte seu Setup Gamer</h2>
+    <div class="setup-builder">
+      <div class="setup-selectors">
+        <div class="selector-group">
+          <label>Teclado</label>
+          <select id="keyboardSelect" class="setup-select">
+            <option value="">Selecione um teclado</option>
+          </select>
+        </div>
+        <div class="selector-group">
+          <label>Mouse</label>
+          <select id="mouseSelect" class="setup-select">
+            <option value="">Selecione um mouse</option>
+          </select>
+        </div>
+        <div class="selector-group">
+          <label>Headset</label>
+          <select id="headsetSelect" class="setup-select">
+            <option value="">Selecione um headset</option>
+          </select>
+        </div>
+        <div class="selector-group">
+          <label>Monitor</label>
+          <select id="monitorSelect" class="setup-select">
+            <option value="">Selecione um monitor</option>
+          </select>
+        </div>
+        <div class="selector-group">
+          <label>Cadeira</label>
+          <select id="chairSelect" class="setup-select">
+            <option value="">Selecione uma cadeira</option>
+          </select>
+        </div>
+        <div class="selector-group">
+          <label>RGB & Iluminação</label>
+          <select id="rgbSelect" class="setup-select">
+            <option value="">Selecione iluminação</option>
+          </select>
+        </div>
+      </div>
+      <div class="setup-summary">
+        <h3>Seu Setup</h3>
+        <div id="setupItems"></div>
+        <div class="setup-total">
+          <span>Total:</span>
+          <span id="setupPrice">R$ 0,00</span>
+        </div>
+        <button class="btn-add-setup">Adicionar ao Carrinho</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       COMUNIDADE GAMER
+  ═══════════════════════════════════════════ -->
+  <section class="community-section">
+    <h2 class="section-title">👥 Comunidade Gamer</h2>
+    <div class="community-grid" id="communityGrid">
+      <!-- Comunidade será inserida via JS -->
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════════ -->
+  <footer class="gamer-footer">
+    <div class="footer-content">
+      <div class="footer-section">
+        <h4>Sobre</h4>
+        <ul>
+          <li><a href="#">Sobre TechBuild</a></li>
+          <li><a href="#">Carreira</a></li>
+          <li><a href="#">Blog</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Suporte</h4>
+        <ul>
+          <li><a href="#">Central de Ajuda</a></li>
+          <li><a href="#">Contato</a></li>
+          <li><a href="#">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Políticas</h4>
+        <ul>
+          <li><a href="#">Privacidade</a></li>
+          <li><a href="#">Termos de Uso</a></li>
+          <li><a href="#">Cookies</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Redes Sociais</h4>
+        <div class="social-links">
+          <a href="#">📱</a>
+          <a href="#">🐦</a>
+          <a href="#">📸</a>
+          <a href="#">🎮</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 TechBuild Store — Zona Gamer. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- ═══════════════════════════════════════════
+       TOAST NOTIFICATION
+  ═══════════════════════════════════════════ -->
+  <div class="toast" id="toast"></div>
+
+  <!-- Scripts -->
+  <script src="gamer.js"></script>
+</body>
+</html>

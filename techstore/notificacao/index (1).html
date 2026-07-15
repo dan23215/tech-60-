@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Notificações — TechBuild Store</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  
+  <!-- CSS -->
+  <link rel="stylesheet" href="notificacoes.css" />
+</head>
+<body class="light">
+
+  <!-- ─── TOAST ─── -->
+  <div class="toast" id="toast"></div>
+
+  <!-- ═══════════════════════════════════════════
+       HEADER
+  ═══════════════════════════════════════════ -->
+  <header id="siteHeader">
+    <div class="header-inner">
+      <!-- Logo -->
+      <a href="../home/index.html" class="logo" aria-label="TechBuild Store">
+        <div class="logo-icon">🔧</div>
+        TechBuild<span class="logo-accent">Store</span>
+      </a>
+
+      <!-- Ações -->
+      <nav class="nav-actions">
+        <a href="../favoritos/index (1).html" class="nav-btn" title="Favoritos">❤️</a>
+        <a href="../carrinho/carrinho.html" class="nav-btn" title="Carrinho">🛒</a>
+        <a href="index (1).html" class="nav-btn active-page" title="Notificações">🔔</a>
+        
+        <button class="nav-btn" id="themeBtn" title="Alternar tema">🌙</button>
+
+        <a href="../perfil/profile.html" class="nav-btn hide-mob" title="Perfil">👤</a>
+
+        <button class="hamburger" id="hamburger">
+          <span></span><span></span><span></span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════════════════
+       MAIN CONTENT
+  ═══════════════════════════════════════════ -->
+  <main class="main-content">
+    
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="hero-inner">
+        <div class="hero-content">
+          <h1>🔔 Notificações</h1>
+          <p>Fique atualizado com ofertas, pedidos e alertas importantes.</p>
+        </div>
+        <div class="hero-actions">
+          <button class="btn-mark-all" id="markAllRead">Marcar todas como lidas</button>
+          <button class="btn-clear-all" id="clearAll">Limpar tudo</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tabs/Categorias -->
+    <section class="tabs-section">
+      <div class="tabs-inner">
+        <div class="tabs-list" role="tablist">
+          <button class="tab-btn active" data-tab="todas" role="tab">
+            <span class="tab-icon">📬</span>
+            <span class="tab-label">Todas</span>
+            <span class="tab-count" id="countTodas">0</span>
+          </button>
+          <button class="tab-btn" data-tab="pedidos" role="tab">
+            <span class="tab-icon">📦</span>
+            <span class="tab-label">Pedidos</span>
+            <span class="tab-count" id="countPedidos">0</span>
+          </button>
+          <button class="tab-btn" data-tab="ofertas" role="tab">
+            <span class="tab-icon">⚡</span>
+            <span class="tab-label">Ofertas</span>
+            <span class="tab-count" id="countOfertas">0</span>
+          </button>
+          <button class="tab-btn" data-tab="seguranca" role="tab">
+            <span class="tab-icon">🔒</span>
+            <span class="tab-label">Segurança</span>
+            <span class="tab-count" id="countSeguranca">0</span>
+          </button>
+          <button class="tab-btn" data-tab="sistema" role="tab">
+            <span class="tab-icon">⚙️</span>
+            <span class="tab-label">Sistema</span>
+            <span class="tab-count" id="countSistema">0</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Notifications List -->
+    <section class="notifications-section">
+      <div class="notifications-inner">
+        
+        <!-- Empty State -->
+        <div class="empty-state" id="emptyState">
+          <div class="empty-icon">📭</div>
+          <h2>Sem Notificações</h2>
+          <p>Você está totalmente atualizado! Voltaremos aqui quando houver novidades.</p>
+        </div>
+
+        <!-- Notifications List -->
+        <div class="notifications-list" id="notificationsList">
+          <!-- Notificações serão inseridas aqui via JavaScript -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ═══════════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════════ -->
+  <footer class="main-footer">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo">🔧 TechBuild<span class="logo-accent">Store</span></div>
+          <p>A melhor experiência em tecnologia do Brasil.</p>
+        </div>
+        <div class="footer-links">
+          <h4>Links Rápidos</h4>
+          <a href="../home/index.html">Início</a>
+          <a href="#">Produtos</a>
+          <a href="#">Ofertas</a>
+        </div>
+        <div class="footer-links">
+          <h4>Suporte</h4>
+          <a href="#">Central de Ajuda</a>
+          <a href="../termos_privacidade/privacidade.html">Privacidade</a>
+          <a href="../termos_privacidade/termos.html">Termos de Uso</a>
+        </div>
+        <div class="footer-social">
+          <h4>Redes Sociais</h4>
+          <div class="social-icons">
+            <a href="#">📱</a>
+            <a href="#">📸</a>
+            <a href="#">🐦</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 TechBuild Store. Todos os direitos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="notificacoes.js"></script>
+</body>
+</html>
